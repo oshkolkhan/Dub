@@ -11,7 +11,7 @@ import java.io.FileOutputStream
 
 object Output {
     const val FOLDER_NAME = "AIGolden"
-    private const val RELATIVE_PATH = "${Environment.DIRECTORY_DOWNLOADS}/$FOLDER_NAME"
+    private val RELATIVE_PATH = "${Environment.DIRECTORY_DOWNLOADS}/$FOLDER_NAME"
 
     fun appFolder(context: Context): File =
         File(context.getExternalFilesDir(null) ?: context.filesDir, FOLDER_NAME).apply { mkdirs() }

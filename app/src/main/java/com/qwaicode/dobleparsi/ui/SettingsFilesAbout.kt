@@ -170,6 +170,7 @@ fun FilesTab() {
         }
         items(files, key = { it.uriString }) { file ->
             val base = file.name.substringBeforeLast('.')
+            val shareLabel = tr(R.string.files_share)
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = DP.Card),
@@ -221,7 +222,7 @@ fun FilesTab() {
                                 putExtra(Intent.EXTRA_STREAM, shareableUri(context, file))
                                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                             }
-                            context.startActivity(Intent.createChooser(intent, tr(R.string.files_share)))
+                            context.startActivity(Intent.createChooser(intent, shareLabel))
                         } catch (e: Exception) { }
                     }) {
                         Icon(Icons.Filled.Share, contentDescription = tr(R.string.files_share), tint = DP.TextSecondary)
@@ -455,7 +456,7 @@ fun SettingsTab(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(tr(R.string.tokens_remaining), color = DP.TextMuted, style = MaterialTheme.typography.labelMedium)
                         val remaining = if (settings.dailyTokenLimit > 0) {
-                            maxOf(0L, settings.dailyTokenLimit - today.totalTokens.toInt())
+                            maxOf(0, settings.dailyTokenLimit - today.totalTokens.toInt())
                         } else {
                             null
                         }

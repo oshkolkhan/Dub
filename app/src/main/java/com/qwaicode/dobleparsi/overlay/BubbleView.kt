@@ -82,6 +82,7 @@ class BubbleView @JvmOverloads constructor(
         val darkGradient = LinearGradient(
             cx, cy - innerRadius, cx, cy + innerRadius,
             intArrayOf(0xFF2A2418.toInt(), 0xFF12100C.toInt()),
+            floatArrayOf(0f, 1f),
             Shader.TileMode.CLAMP
         )
         darkPaint.shader = darkGradient

@@ -44,7 +44,6 @@ class CaptionTrack {
     @Synchronized
     fun clear() = _cues.clear()
 
-    @Synchronized
     val size: Int get() = _cues.size
 }
 

@@ -23,7 +23,7 @@ class VolumeKeyBridge(
     }
 
     fun register() {
-        val filter = IntentFilter(AudioManager.ACTION_VOLUME_CHANGED)
+        val filter = IntentFilter("android.media.VOLUME_CHANGED_ACTION")
         try {
             context.applicationContext.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)
         } catch (e: Exception) {
