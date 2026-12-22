@@ -1,0 +1,14 @@
+.tools-local/
+tools/
+google_drive/
+*.apk
+*.aab
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/

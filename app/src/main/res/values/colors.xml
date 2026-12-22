@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dp_bg">#FF070709</color>
+    <color name="dp_text">#FFF8F4EA</color>
+    <color name="dp_text_muted">#FF8C8470</color>
+    <color name="dp_text_secondary">#FFC5BCA6</color>
+</resources>

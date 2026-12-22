@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AIGolden" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:colorBackground">@color/dp_bg</item>
+        <item name="android:textColorPrimary">@color/dp_text</item>
+        <item name="android:textColorSecondary">@color/dp_text_secondary</item>
+        <item name="android:textColorPrimaryInverse">@color/dp_bg</item>
+        <item name="android:textColorTertiary">@color/dp_text_muted</item>
+        <item name="android:textColorHint">@color/dp_text_muted</item>
+        <item name="android:windowBackground">@color/dp_bg</item>
+        <item name="android:statusBarColor">@color/dp_bg</item>
+        <item name="android:navigationBarColor">@color/dp_bg</item>
+    </style>
+</resources>
