@@ -76,7 +76,7 @@ class MicCapture {
                 val converted = resampler?.process(chunk) ?: chunk
                 onPcm16k(Pcm.shortsToBytes(converted))
             }
-        }.apply { isDaemon = true; name = "MicCapture"; start() }
+        }.apply { isDaemon = true; name = "MicCapture"; priority = Thread.MAX_PRIORITY; start() }
     }
 
     fun stop() {

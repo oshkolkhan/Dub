@@ -65,6 +65,7 @@ class PlaybackCapture(private val projection: MediaProjection) {
         record = recorder
         running = true
         thread = Thread {
+            Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
             val resampler = if (chosenRate != 16000) SincResampler(chosenRate, 16000) else null
             val frames = maxOf(1, chosenRate / 50) * chosenChannels
             val buffer = ShortArray(frames)

@@ -8,7 +8,38 @@ import kotlin.math.sin
 
 class SincResampler(private val inputRate: Int, private val outputRate: Int) {
     private var history: ShortArray = ShortArray(0)
+    private var floatHistory: FloatArray = FloatArray(0)
     private val ratio: Double = inputRate.toDouble() / outputRate.toDouble()
+
+    fun processFloats(input: FloatArray, count: Int = input.size): FloatArray {
+        if (inputRate == outputRate) {
+            return if (count == input.size) input else input.copyOf(count)
+        }
+        val n = minOf(count, input.size)
+        val combined = floatHistory + input.copyOf(n)
+        val outCount = floor((combined.size - 1) / ratio).toInt().coerceAtLeast(0)
+        val out = FloatArray(outCount)
+        val cutoff = minOf(1.0, 1.0 / ratio)
+        val lobes = 12
+        val halfWindow = ceil(lobes / cutoff).toInt()
+        for (o in 0 until outCount) {
+            val center = o * ratio
+            val start = maxOf(0, floor(center - halfWindow).toInt())
+            val end = minOf(combined.size - 1, ceil(center + halfWindow).toInt())
+            var acc = 0.0
+            var weightSum = 0.0
+            for (i in start..end) {
+                val x = i - center
+                val w = sincWindow(x, cutoff) * window(x, halfWindow, cutoff)
+                acc += combined[i] * w
+                weightSum += w
+            }
+            out[o] = if (weightSum != 0.0) (acc / weightSum).toFloat() else 0f
+        }
+        val keep = minOf(combined.size, halfWindow + 4)
+        floatHistory = combined.copyOfRange(combined.size - keep, combined.size)
+        return out
+    }
 
     fun process(input: ShortArray): ShortArray {
         if (inputRate == outputRate) return input

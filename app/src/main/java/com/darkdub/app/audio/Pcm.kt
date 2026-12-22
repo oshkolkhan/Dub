@@ -36,6 +36,48 @@ object Pcm {
         }
     }
 
+    /** Soft limiter used by the dub player: linear below 0.9, tanh knee above it. */
+    fun softLimitInPlace(samples: FloatArray, count: Int) {
+        val knee = java.lang.Float.intBitsToFloat(1063528711) // 0.9f
+        val scale = java.lang.Float.intBitsToFloat(1038006216) // ~0.1111f
+        val n = minOf(count, samples.size)
+        for (i in 0 until n) {
+            var v = samples[i]
+            if (v.isInfinite() || v.isNaN()) {
+                samples[i] = 0f
+                continue
+            }
+            val negative = v < 0f
+            if (negative) v = -v
+            if (v > knee) {
+                var limited = knee + scale * kotlin.math.tanh(((v - knee) / scale).toDouble()).toFloat()
+                if (negative) limited = -limited
+                samples[i] = limited
+            }
+        }
+    }
+
+    fun floatToShort(src: FloatArray, count: Int, dst: ShortArray) {
+        val n = minOf(count, src.size, dst.size)
+        for (i in 0 until n) {
+            val v = src[i]
+            if (v.isInfinite() || v.isNaN()) {
+                dst[i] = 0
+            } else {
+                val scaled = kotlin.math.round(v * 32767f)
+                dst[i] = scaled.coerceIn(-32768, 32767).toShort()
+            }
+        }
+    }
+
+    fun floatToPcm16Bytes(src: FloatArray, count: Int): ByteArray {
+        val n = minOf(count, src.size)
+        if (n <= 0) return ByteArray(0)
+        val shorts = ShortArray(n)
+        floatToShort(src, n, shorts)
+        return shortsToBytes(shorts)
+    }
+
     fun mix(a: ShortArray, b: ShortArray): ShortArray {
         val size = maxOf(a.size, b.size)
         return ShortArray(size) { i ->
