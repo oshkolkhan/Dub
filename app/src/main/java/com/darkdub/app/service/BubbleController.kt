@@ -5,6 +5,7 @@ import android.content.Intent
 import com.darkdub.app.MainActivity
 import com.darkdub.app.core.Settings
 import com.darkdub.app.overlay.BubbleArm
+import com.darkdub.app.overlay.BubbleView
 import com.darkdub.app.overlay.OverlayBubble
 
 class BubbleController(
@@ -18,18 +19,21 @@ class BubbleController(
         if (!settings.showBubble) return
         val existing = bubble
         if (existing == null) {
-            if (!BubbleArm.canDrawOverlay(context)) return
             val created = OverlayBubble(context, onTapAction) {
                 BubbleArm.disarm(context)
                 hide()
                 onDismissedWhileIdle()
             }
-            created.applySettings(settings)
-            created.show()
-            created.setState(level = 0f, elapsedMs = 0L, speaking = false, active = live)
-            bubble = created
+            if (created.canShow()) {
+                created.applySettings(settings)
+                created.show()
+                created.setMode(if (live) BubbleView.Mode.LIVE else BubbleView.Mode.IDLE)
+                bubble = created
+            }
         } else {
-            if (!existing.isShowing) existing.show()
+            if (!existing.isShowing()) {
+                existing.show()
+            }
             existing.applySettings(settings)
         }
     }
@@ -43,35 +47,52 @@ class BubbleController(
         bubble = null
     }
 
-    fun isShowing(): Boolean = bubble?.isShowing == true
+    fun isShowing(): Boolean = bubble?.isShowing() == true
 
     fun keepAlive(settings: Settings): Boolean =
-        settings.showBubble && settings.keepBubble && BubbleArm.isArmed(context) && isShowing()
+        settings.showBubble && settings.keepBubble &&
+            BubbleArm.isArmed(context) && bubble?.isShowing() == true
+
+    fun requestQuickStart() {
+        val intent = Intent(context, MainActivity::class.java).apply {
+            action = Intent.ACTION_MAIN
+            addCategory(Intent.CATEGORY_LAUNCHER)
+            putExtra(EXTRA_QUICK_START, true)
+            flags = 805437440
+        }
+        try {
+            context.startActivity(intent)
+        } catch (e: Exception) {
+        }
+    }
 
     fun resetToIdle(settings: Settings) {
         bubble?.applySettings(settings)
-        bubble?.setState(level = 0f, elapsedMs = 0L, speaking = false, active = false)
+        bubble?.setLevel(0f)
+        bubble?.setElapsed(0L)
+        bubble?.setMode(BubbleView.Mode.IDLE)
     }
 
-    fun requestQuickStart() {
-        try {
-            val intent = Intent(context, MainActivity::class.java).apply {
-                action = Intent.ACTION_MAIN
-                addCategory(Intent.CATEGORY_LAUNCHER)
-                putExtra(MainActivity.ACTION_QUICK_START, true)
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            }
-            context.startActivity(intent)
-        } catch (e: Exception) { }
+    fun setMode(mode: BubbleView.Mode) {
+        bubble?.setMode(mode)
     }
 
-    fun onState(state: DubUiState) {
-        val view = bubble ?: return
-        view.setState(
-            level = state.level,
-            elapsedMs = state.elapsedMs,
-            speaking = state.speaking,
-            active = state.isActive
-        )
+    fun setLevel(level: Float) {
+        bubble?.setLevel(level)
+    }
+
+    fun setElapsed(elapsedMs: Long) {
+        bubble?.setElapsed(elapsedMs)
+    }
+
+    fun setSpeaking(speaking: Boolean) {
+        bubble?.setSpeaking(speaking)
+        if (!speaking) {
+            bubble?.setLevel(0f)
+        }
+    }
+
+    companion object {
+        const val EXTRA_QUICK_START = "com.aistudio.aigoldenlivedub.QUICK_START"
     }
 }

@@ -4,121 +4,167 @@ import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.media.MediaMuxer
-import java.io.File
+import java.io.FileDescriptor
 import java.nio.ByteBuffer
-import java.util.concurrent.LinkedBlockingQueue
-import java.util.concurrent.TimeUnit
 
 class AacRecorder(
-    private val outputFile: File,
-    sampleRate: Int = 24000
+    descriptor: FileDescriptor,
+    private val sampleRate: Int = 48000,
+    bitrate: Int = 128000
 ) {
-    private val rate = if (sampleRate <= 0) 48000 else sampleRate
-    private var codec: MediaCodec? = null
-    private var muxer: MediaMuxer? = null
-    private var trackIndex = -1
-    private var muxerStarted = false
+    private val codec: MediaCodec = MediaCodec.createEncoderByType("audio/mp4a-latm")
+    private val muxer: MediaMuxer = MediaMuxer(descriptor, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
     private val bufferInfo = MediaCodec.BufferInfo()
-    private val inputQueue = LinkedBlockingQueue<ByteArray>()
-    @Volatile private var running = false
-    @Volatile private var finishing = false
-    private var thread: Thread? = null
-    private var startTimeUs = 0L
+    private var trackIndex = -1
+    private var muxing = false
+    private var closed = false
+    private var failed = false
+    private var reachedEos = false
+    private var finishedCleanly = false
+    private var totalFrames = 0L
+    private var writtenSamples = 0L
 
-    fun start() {
-        outputFile.parentFile?.mkdirs()
-        val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, rate, 1).apply {
-            setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
-            setInteger(MediaFormat.KEY_BIT_RATE, 64000)
-            setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16384)
+    var droppedFrames = 0L
+        private set
+
+    val hasAudio: Boolean
+        get() = totalFrames > 0
+
+    init {
+        val format = MediaFormat.createAudioFormat("audio/mp4a-latm", sampleRate, 1).apply {
+            setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.EncoderCapabilities.AACLC)
+            setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
+            setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 32768)
         }
-        val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
-        encoder.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-        encoder.start()
-        codec = encoder
-        muxer = MediaMuxer(outputFile.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
-        running = true
-        startTimeUs = System.nanoTime() / 1000L
-        thread = Thread {
-            val info = MediaCodec.BufferInfo()
-            while (running || inputQueue.isNotEmpty() || finishing) {
-                drainOutput(encoder, info, false)
-                val inputIndex = try {
-                    encoder.dequeueInputBuffer(8000)
-                } catch (e: Exception) {
-                    -1
-                }
-                if (inputIndex >= 0) {
-                    val chunk = inputQueue.poll(10, TimeUnit.MILLISECONDS)
-                    val inputBuffer: ByteBuffer = encoder.getInputBuffer(inputIndex)!!
-                    inputBuffer.clear()
-                    if (chunk != null) {
-                        val toWrite = minOf(chunk.size, inputBuffer.remaining())
-                        inputBuffer.put(chunk, 0, toWrite)
-                        encoder.queueInputBuffer(inputIndex, 0, toWrite, System.nanoTime() / 1000L - startTimeUs, 0)
-                    } else if (finishing) {
-                        encoder.queueInputBuffer(inputIndex, 0, 0, System.nanoTime() / 1000L - startTimeUs, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+        codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+        codec.start()
+    }
+
+    private fun presentationUs(): Long = totalFrames * 1_000_000L / sampleRate
+
+    private fun drain(endOfStream: Boolean) {
+        val deadlineNanos = System.nanoTime() + 3_000_000_000L
+        var emptyStreak = 0
+        while (!endOfStream || System.nanoTime() <= deadlineNanos) {
+            val timeoutUs = if (endOfStream) 10_000L else 0L
+            val index = codec.dequeueOutputBuffer(bufferInfo, timeoutUs)
+            when {
+                index == MediaCodec.INFO_TRY_AGAIN_LATER -> {
+                    if (endOfStream) {
+                        emptyStreak++
+                        if (emptyStreak > 100 || System.nanoTime() > deadlineNanos) return
                     } else {
-                        encoder.queueInputBuffer(inputIndex, 0, 0, System.nanoTime() / 1000L - startTimeUs, 0)
+                        return
                     }
                 }
-                drainOutput(encoder, info, finishing)
-                if (finishing && inputQueue.isEmpty()) break
+                index == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
+                    if (!muxing) {
+                        trackIndex = muxer.addTrack(codec.outputFormat)
+                        muxer.start()
+                        muxing = true
+                    }
+                }
+                index >= 0 -> {
+                    val outBuffer: ByteBuffer? = codec.getOutputBuffer(index)
+                    if (outBuffer != null && muxing) {
+                        if (bufferInfo.size > 0 && (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
+                            outBuffer.position(bufferInfo.offset)
+                            outBuffer.limit(bufferInfo.offset + bufferInfo.size)
+                            muxer.writeSampleData(trackIndex, outBuffer, bufferInfo)
+                            writtenSamples++
+                        }
+                    }
+                    codec.releaseOutputBuffer(index, false)
+                    if ((bufferInfo.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) {
+                        reachedEos = true
+                        return
+                    }
+                    emptyStreak = 0
+                }
+                else -> {
+                    if (endOfStream && System.nanoTime() > deadlineNanos) return
+                }
             }
-        }.apply { isDaemon = true; name = "AacRecorder"; start() }
+        }
     }
 
-    private fun drainOutput(encoder: MediaCodec, info: MediaCodec.BufferInfo, endOfStream: Boolean) {
-        val mux = muxer ?: return
-        while (true) {
-            val index = try {
-                encoder.dequeueOutputBuffer(info, 0)
-            } catch (e: Exception) {
-                break
-            }
-            if (index == MediaCodec.INFO_TRY_AGAIN_LATER) {
-                break
-            } else if (index == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                if (!muxerStarted) {
-                    trackIndex = mux.addTrack(encoder.outputFormat)
-                    mux.start()
-                    muxerStarted = true
+    @Synchronized
+    fun feed(samples: ShortArray, count: Int) {
+        if (closed || failed || count <= 0) return
+        var offset = 0
+        var stalls = 0
+        while (offset < count) {
+            val index = codec.dequeueInputBuffer(10_000)
+            if (index >= 0) {
+                val inputBuffer = codec.getInputBuffer(index)
+                if (inputBuffer != null) {
+                    inputBuffer.clear()
+                    val capacitySamples = inputBuffer.capacity() / 2
+                    val remaining = count - offset
+                    val toWrite = minOf(capacitySamples, remaining)
+                    if (toWrite > 0) {
+                        for (i in 0 until toWrite) {
+                            inputBuffer.putShort(samples[offset + i])
+                        }
+                        codec.queueInputBuffer(index, 0, toWrite * 2, presentationUs(), 0)
+                        totalFrames += toWrite
+                        offset += toWrite
+                        drain(false)
+                        stalls = 0
+                    } else {
+                        codec.queueInputBuffer(index, 0, 0, presentationUs(), 0)
+                        droppedFrames += remaining
+                        return
+                    }
+                } else {
+                    codec.queueInputBuffer(index, 0, 0, presentationUs(), 0)
+                    stalls++
+                    if (stalls > 50) {
+                        droppedFrames += (count - offset)
+                        return
+                    }
                 }
-            } else if (index >= 0) {
-                val outputBuffer = encoder.getOutputBuffer(index)!!
-                if (info.size > 0 && muxerStarted) {
-                    outputBuffer.position(info.offset)
-                    outputBuffer.limit(info.offset + info.size)
-                    try { mux.writeSampleData(trackIndex, outputBuffer, info) } catch (e: Exception) { }
-                }
-                encoder.releaseOutputBuffer(index, false)
-                if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
             } else {
-                break
+                drain(false)
+                stalls++
+                if (stalls > 50) {
+                    droppedFrames += (count - offset)
+                    return
+                }
             }
         }
-        if (endOfStream) {
-            // final drain already attempted above
+    }
+
+    @Synchronized
+    fun finish(): Boolean {
+        if (closed) return finishedCleanly
+        closed = true
+        if (!failed) {
+            val index = codec.dequeueInputBuffer(20_000)
+            if (index >= 0) {
+                codec.queueInputBuffer(index, 0, 0, presentationUs(), MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+            }
+            drain(true)
         }
-    }
-
-    fun feed(pcm16: ByteArray) {
-        if (pcm16.isEmpty()) return
-        inputQueue.offer(pcm16.copyOf())
-    }
-
-    fun finish(): File {
-        finishing = true
-        try { thread?.join(4000L) } catch (e: Exception) { }
-        running = false
-        try { codec?.stop() } catch (e: Exception) { }
-        try { codec?.release() } catch (e: Exception) { }
-        codec = null
+        codec.stop()
         try {
-            if (muxerStarted) muxer?.stop()
-        } catch (e: Exception) { }
-        try { muxer?.release() } catch (e: Exception) { }
-        muxer = null
-        return outputFile
+            codec.release()
+        } catch (e: Exception) {
+        }
+        var muxedOk = false
+        try {
+            if (muxing) {
+                muxer.stop()
+                muxedOk = true
+            }
+        } catch (e: Exception) {
+        }
+        try {
+            muxer.release()
+        } catch (e: Exception) {
+        }
+        val ok = muxedOk && writtenSamples > 0
+        finishedCleanly = ok
+        return ok
     }
 }

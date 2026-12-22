@@ -226,11 +226,7 @@ private fun StatusCard(state: DubUiState) {
             )
         }
         val chips = mutableListOf<String>()
-        state.mediaTitle?.takeIf { it.isNotBlank() }?.let { chips.add(it) }
-        chips.add(state.audioRoute.replaceFirstChar { it.titlecase() })
-        if (state.mode != null) {
-            chips.add(if (state.mode == DubMode.SCREEN) "Screen" else tr(R.string.mic_dub_title))
-        }
+        chips.add(if (state.mode == DubMode.APP_AUDIO) "Screen" else tr(R.string.mic_dub_title))
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             chips.forEach { chip ->
@@ -249,24 +245,27 @@ private fun StatusCard(state: DubUiState) {
 }
 
 @Composable
-fun CaptionsCard(state: DubUiState) {
-    val caption = state.outputText.ifBlank { state.lastCaption }
-    if (caption.isBlank() && state.inputText.isBlank()) return
-    SectionCard(title = tr(R.string.files_subtitle)) {
-        if (caption.isNotBlank()) {
-            Text(caption, style = MaterialTheme.typography.bodyLarge, color = DP.Text)
-        }
-        if (state.inputText.isNotBlank()) {
-            Spacer(Modifier.height(6.dp))
-            Text(state.inputText, style = MaterialTheme.typography.bodySmall, color = DP.TextMuted)
-        }
-    }
-}
-
-@Composable
 private fun ErrorCard(state: DubUiState) {
-    val res = state.errorRes ?: return
-    val message = tr(res)
+    val code = state.errorCode ?: return
+    val detail = state.errorDetail
+    val res = when (code) {
+        "err.noKey" -> R.string.err_no_key
+        "err.noOutput" -> R.string.err_no_output
+        "err.muteFailed" -> R.string.err_mute_failed
+        "err.mic" -> R.string.err_mic
+        "err.capture" -> R.string.err_capture
+        "err.quota" -> R.string.err_quota
+        "err.socket" -> R.string.err_socket
+        "err.setup" -> R.string.err_setup
+        "err.start", "err.model", "err.api" -> R.string.err_start
+        else -> 0
+    }
+    val base = if (res != 0) tr(res) else code
+    val message = if (base.contains("%1\$s")) {
+        base.replace("%1\$s", detail ?: code).trim()
+    } else {
+        base
+    }
     Spacer(Modifier.height(8.dp))
     Box(
         modifier = Modifier
@@ -537,7 +536,7 @@ private fun DubTab(
     var showLanguagePicker by remember { mutableStateOf(false) }
     var showVoicePicker by remember { mutableStateOf(false) }
     var showBubbleGuide by remember { mutableStateOf(false) }
-    val active = sessionState.isActive
+    val active = sessionState.phase != Phase.IDLE
     val isTranslateModel = LiveModels.isTranslate(settings.translateModel)
     val micGranted = remember(sessionState.phase) {
         ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
@@ -551,7 +550,6 @@ private fun DubTab(
         item { Spacer(Modifier.height(6.dp)) }
         item { AppHeader() }
         item { StatusCard(sessionState) }
-        item { CaptionsCard(sessionState) }
         item {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 ErrorCard(sessionState)
@@ -563,7 +561,7 @@ private fun DubTab(
                         .size(196.dp)
                         .clip(CircleShape)
                         .clickable {
-                            if (active) actions.onStop() else actions.onStart(DubMode.SCREEN)
+                            if (active) actions.onStop() else actions.onStart(DubMode.APP_AUDIO)
                         }
                 )
                 Spacer(Modifier.height(8.dp))
@@ -754,7 +752,7 @@ private fun VoiceDubTab(
 ) {
     var showLanguagePicker by remember { mutableStateOf(false) }
     var showVoicePicker by remember { mutableStateOf(false) }
-    val active = sessionState.isActive
+    val active = sessionState.phase != Phase.IDLE
     val micActive = active && sessionState.mode == DubMode.MICROPHONE
     val isTranslateModel = LiveModels.isTranslate(settings.translateModel)
 
@@ -788,18 +786,17 @@ private fun VoiceDubTab(
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(tr(R.string.mic_dub_speaker_guard), color = DP.TextMuted, style = MaterialTheme.typography.bodySmall)
-                if (sessionState.audioRoute == AudioRouteKind.WIRED || sessionState.audioRoute == AudioRouteKind.BLUETOOTH) {
+                if (sessionState.personalOutput) {
                     Spacer(Modifier.height(6.dp))
                     Text(tr(R.string.mic_dub_headset_active), color = DP.Brand, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
-        item { CaptionsCard(sessionState) }
         item {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 ErrorCard(sessionState)
                 Spacer(Modifier.height(10.dp))
-                val pulse = if (micActive) 1f + sessionState.level * 0.08f else 1f
+                val pulse = if (micActive) 1f + sessionState.inputLevel * 0.08f else 1f
                 Box(
                     modifier = Modifier
                         .size(196.dp)
@@ -920,11 +917,6 @@ private fun VoiceDubTab(
             onDismiss = { showVoicePicker = false }
         )
     }
-}
-
-private object AudioRouteKind {
-    const val WIRED = "wired"
-    const val BLUETOOTH = "bluetooth"
 }
 
 @Composable

@@ -113,7 +113,7 @@ private fun mimeFor(name: String): String {
 }
 
 private fun shareableUri(context: Context, file: SavedDubFile): Uri {
-    val uri = Uri.parse(file.uriString)
+    val uri = file.uri
     if (uri.scheme == "file") {
         val path = uri.path ?: return uri
         return try {
@@ -144,8 +144,8 @@ fun FilesTab() {
     LaunchedEffect(Unit) { reload() }
 
     val subtitleBases = remember(files) {
-        files.filter { !it.isAudio }
-            .map { it.name.substringBeforeLast('.') }
+        files.filter { !it.mimeType.startsWith("audio") }
+            .map { it.displayName.substringBeforeLast('.') }
             .toSet()
     }
 
@@ -169,8 +169,8 @@ fun FilesTab() {
                 }
             }
         }
-        items(files, key = { it.uriString }) { file ->
-            val base = file.name.substringBeforeLast('.')
+        items(files, key = { it.uri.toString() }) { file ->
+            val base = file.displayName.substringBeforeLast('.')
             val shareLabel = tr(R.string.files_share)
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -186,28 +186,28 @@ fun FilesTab() {
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            if (file.isAudio) Icons.Filled.PlayArrow else Icons.Filled.Refresh,
+                            if (file.mimeType.startsWith("audio")) Icons.Filled.PlayArrow else Icons.Filled.Refresh,
                             contentDescription = null,
                             tint = DP.Brand
                         )
                     }
                     Spacer(Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(file.name, color = DP.Text, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+                        Text(file.displayName, color = DP.Text, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
                         Text(
                             "${formatBytes(file.sizeBytes)} · ${formatDate(file.modifiedMs)}",
                             color = DP.TextMuted,
                             style = MaterialTheme.typography.bodySmall
                         )
-                        if (file.isAudio && base in subtitleBases) {
+                        if (file.mimeType.startsWith("audio") && base in subtitleBases) {
                             Text(tr(R.string.files_subtitle), color = DP.Brand, style = MaterialTheme.typography.labelSmall)
                         }
                     }
-                    if (file.isAudio) {
+                    if (file.mimeType.startsWith("audio")) {
                         IconButton(onClick = {
                             try {
                                 val intent = Intent(Intent.ACTION_VIEW).apply {
-                                    setDataAndType(shareableUri(context, file), mimeFor(file.name))
+                                    setDataAndType(shareableUri(context, file), mimeFor(file.displayName))
                                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                 }
                                 context.startActivity(intent)
@@ -219,7 +219,7 @@ fun FilesTab() {
                     IconButton(onClick = {
                         try {
                             val intent = Intent(Intent.ACTION_SEND).apply {
-                                type = mimeFor(file.name)
+                                type = mimeFor(file.displayName)
                                 putExtra(Intent.EXTRA_STREAM, shareableUri(context, file))
                                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                             }
@@ -232,7 +232,7 @@ fun FilesTab() {
                         scope.launch {
                             withContext(Dispatchers.IO) {
                                 try {
-                                    val uri = Uri.parse(file.uriString)
+                                    val uri = file.uri
                                     if (uri.scheme == "content") {
                                         context.contentResolver.delete(uri, null, null)
                                     } else {
@@ -272,7 +272,7 @@ fun SettingsTab(
     val isTranslateModel = LiveModels.isTranslate(settings.translateModel)
 
     LaunchedEffect(Unit) {
-        snapshot = withContext(Dispatchers.IO) { UsageStore.get(context).snapshot() }
+        snapshot = withContext(Dispatchers.IO) { UsageStore.get(context).value }
     }
 
     LazyColumn(
@@ -453,11 +453,11 @@ fun SettingsTab(
                 Row(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(tr(R.string.tokens_today), color = DP.TextMuted, style = MaterialTheme.typography.labelMedium)
-                        Text(today.totalTokens.toString(), color = DP.Text, style = MaterialTheme.typography.titleMedium)
+                        Text(today.total.toString(), color = DP.Text, style = MaterialTheme.typography.titleMedium)
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(tr(R.string.tokens_sessions), color = DP.TextMuted, style = MaterialTheme.typography.labelMedium)
-                        Text("${today.sessions} · ${formatElapsed(today.seconds * 1000L)}", color = DP.Text, style = MaterialTheme.typography.titleMedium)
+                        Text(today.sessions.toString(), color = DP.Text, style = MaterialTheme.typography.titleMedium)
                     }
                 }
                 Spacer(Modifier.height(10.dp))
@@ -465,7 +465,7 @@ fun SettingsTab(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(tr(R.string.tokens_remaining), color = DP.TextMuted, style = MaterialTheme.typography.labelMedium)
                         val remaining = if (settings.dailyTokenLimit > 0) {
-                            maxOf(0, settings.dailyTokenLimit - today.totalTokens.toInt())
+                            maxOf(0L, settings.dailyTokenLimit.toLong() - today.total)
                         } else {
                             null
                         }
@@ -473,10 +473,10 @@ fun SettingsTab(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(tr(R.string.tokens_reset_in), color = DP.TextMuted, style = MaterialTheme.typography.labelMedium)
-                        Text(formatElapsed(snapshot.resetInMs), color = DP.Text, style = MaterialTheme.typography.titleMedium)
+                        Text(formatElapsed(maxOf(0L, snapshot.resetAtMs - System.currentTimeMillis())), color = DP.Text, style = MaterialTheme.typography.titleMedium)
                     }
                 }
-                if (snapshot.quotaHit || today.quotaHit) {
+                if (snapshot.quota.hit) {
                     Spacer(Modifier.height(8.dp))
                     Text(tr(R.string.tokens_quota_hit), color = DP.DangerSoft, style = MaterialTheme.typography.bodyMedium)
                 }
@@ -508,10 +508,10 @@ fun SettingsTab(
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(tr(R.string.tokens_history), color = DP.TextSecondary, style = MaterialTheme.typography.titleSmall)
-                snapshot.samples.takeLast(5).asReversed().forEach { sample ->
+                snapshot.history.take(5).forEach { day ->
                     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-                        Text(formatDate(sample.at), color = DP.TextMuted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                        Text(sample.totalTokens.toString(), color = DP.Text, style = MaterialTheme.typography.bodySmall)
+                        Text(day.day, color = DP.TextMuted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        Text(day.total.toString(), color = DP.Text, style = MaterialTheme.typography.bodySmall)
                     }
                 }
                 Spacer(Modifier.height(6.dp))

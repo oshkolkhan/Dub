@@ -1,9 +1,9 @@
 package com.darkdub.app.core
 
-data class DubLanguage(val code: String, val nativeName: String, val englishName: String, val persianName: String)
+data class DubLanguage(val code: String, val nativeName: String, val en: String, val fa: String)
 
 object Languages {
-    val all: List<DubLanguage> = listOf(
+    private val special: List<DubLanguage> = listOf(
         DubLanguage("fa", "فارسی", "Persian", "فارسی"),
         DubLanguage("en", "English", "English", "انگلیسی"),
         DubLanguage("ar", "العربية", "Arabic", "عربی"),
@@ -20,7 +20,13 @@ object Languages {
         DubLanguage("ja", "日本語", "Japanese", "ژاپنی"),
         DubLanguage("id", "Bahasa Indonesia", "Indonesian", "اندونزیایی"),
         DubLanguage("ko", "한국어", "Korean", "کره‌ای"),
+    )
+
+    private val othersRaw: List<DubLanguage> = listOf(
+        DubLanguage("af", "Afrikaans", "Afrikaans", "آفریکانس"),
         DubLanguage("ak", "Akan", "Akan", "آکان"),
+        DubLanguage("sq", "Shqip", "Albanian", "آلبانیایی"),
+        DubLanguage("am", "አማርኛ", "Amharic", "امهری"),
         DubLanguage("hy", "Հայերեն", "Armenian", "ارمنی"),
         DubLanguage("az", "Azərbaycanca", "Azerbaijani", "آذربایجانی"),
         DubLanguage("eu", "Euskara", "Basque", "باسکی"),
@@ -82,11 +88,57 @@ object Languages {
         DubLanguage("cy", "Cymraeg", "Welsh", "ولزی"),
         DubLanguage("yi", "ייִדיש", "Yiddish", "ییدیش"),
         DubLanguage("yo", "Yorùbá", "Yoruba", "یوروبا"),
+        DubLanguage("zu", "isiZulu", "Zulu", "زولو"),
     )
 
-    fun byCode(code: String): DubLanguage =
-        all.firstOrNull { it.code.equals(code, ignoreCase = true) } ?: all.first()
+    val OTHERS: List<DubLanguage> = othersRaw.sortedBy { it.en }
 
-    fun displayName(lang: DubLanguage, uiLang: String): String =
-        if (uiLang.startsWith("fa") || uiLang.startsWith("ckb")) lang.persianName else lang.englishName
+    val ALL: List<DubLanguage> = special + OTHERS
+
+    // Kept for compatibility with existing UI call sites.
+    val all: List<DubLanguage> get() = ALL
+
+    val MODELS: List<String> = LiveModels.BUILT_IN
+
+    fun find(code: String): DubLanguage? {
+        val query = code.trim().lowercase(java.util.Locale.ROOT)
+        ALL.firstOrNull { it.code == query }?.let { return it }
+        return ALL.firstOrNull { query.startsWith(it.code + "-") }
+    }
+
+    fun english(code: String): String = find(code)?.en ?: code
+
+    fun localizedName(lang: DubLanguage, uiLang: String): String {
+        val normalized = Loc.normalizeUiLang(uiLang)
+        if (normalized == "fa" && lang.fa.isNotBlank()) return lang.fa
+        if (normalized == "en") return lang.en
+        val display = try {
+            android.icu.util.ULocale.forLanguageTag(lang.code)
+                .getDisplayName(LocaleFormat.uLocale(normalized))
+        } catch (e: Exception) {
+            null
+        }
+        return if (display.isNullOrBlank() || display.equals(lang.code, ignoreCase = true)) {
+            lang.en
+        } else {
+            display
+        }
+    }
+
+    fun displayLabel(lang: DubLanguage, uiLang: String): String {
+        val localized = localizedName(lang, uiLang)
+        return if (!localized.equals(lang.nativeName, ignoreCase = true)) {
+            "${lang.nativeName} · $localized"
+        } else {
+            lang.nativeName
+        }
+    }
+
+    fun label(code: String, uiLang: String): String =
+        find(code)?.let { displayLabel(it, uiLang) } ?: code
+
+    // Kept for compatibility with existing UI call sites.
+    fun byCode(code: String): DubLanguage = find(code) ?: ALL.first()
+
+    fun displayName(lang: DubLanguage, uiLang: String): String = label(lang.code, uiLang)
 }

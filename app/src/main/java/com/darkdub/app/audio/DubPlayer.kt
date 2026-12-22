@@ -65,8 +65,7 @@ class DubPlayer(
         }
         running = true
         thread = Thread({ loop() }, "dub-player").apply {
-            priority = Thread.MAX_PRIORITY
-            isDaemon = true
+            priority = 10
             start()
         }
     }
@@ -145,8 +144,6 @@ class DubPlayer(
         lastStarvedNs = 0L
     }
 
-    fun flush() = reset()
-
     fun drain() {
         draining = true
     }
@@ -220,84 +217,73 @@ class DubPlayer(
     private fun loop() {
         val floats = FloatArray(blockFrames)
         val shorts = ShortArray(blockFrames)
-        while (running) {
-            if (!streaming) {
-                if (lastStarvedNs > 0 && !draining && ring.available() > 0) {
-                    val starvedMs = (System.nanoTime() - lastStarvedNs) / 1_000_000L
-                    if (starvedMs < 1 || starvedMs >= 501) {
-                        if (starvedMs > 1800) activePrebufferFrames = prebufferFrames
+        try {
+            while (running) {
+                if (!streaming) {
+                    if (lastStarvedNs > 0 && !draining && ring.available() > 0) {
+                        val starvedMs = (System.nanoTime() - lastStarvedNs) / 1_000_000L
+                        if (starvedMs < 1 || starvedMs >= 501) {
+                            if (starvedMs > 1800) activePrebufferFrames = prebufferFrames
+                        } else {
+                            activePrebufferFrames =
+                                minOf(maxAdaptivePrebufferFrames, activePrebufferFrames + adaptiveStepFrames)
+                        }
+                        lastStarvedNs = 0L
+                    }
+                    if (ring.available() < activePrebufferFrames &&
+                        (!draining || ring.available() <= 0)
+                    ) {
+                        setActive(ring.available() > 0)
+                        Thread.sleep(5)
                     } else {
-                        activePrebufferFrames =
-                            minOf(maxAdaptivePrebufferFrames, activePrebufferFrames + adaptiveStepFrames)
-                    }
-                    lastStarvedNs = 0L
-                }
-                if (ring.available() < activePrebufferFrames &&
-                    (!draining || ring.available() <= 0)
-                ) {
-                    setActive(ring.available() > 0)
-                    try {
-                        Thread.sleep(5)
-                    } catch (e: InterruptedException) {
-                        break
-                    }
-                    continue
-                } else {
-                    streaming = true
-                    gain = 0f
-                }
-            }
-            val n = minOf(blockFrames, ring.available())
-            if (n > 0) {
-                ring.read(floats, n)
-                val tailFade = n < blockFrames
-                var i = 0
-                while (i < n) {
-                    var g = gain + rampStep
-                    if (g > 1f) g = 1f
-                    if (tailFade) {
-                        val remaining = (n - i).toFloat() / fadeFrames.toFloat()
-                        if (remaining < g) g = remaining
-                    }
-                    gain = g
-                    floats[i] = floats[i] * g
-                    i++
-                }
-                Pcm.softLimitInPlace(floats, n)
-                try {
-                    onPlayed?.invoke(floats, n)
-                } catch (e: Exception) {
-                }
-                Pcm.floatToShort(floats, n, shorts)
-                val current = synchronized(trackLock) { track }
-                var written = -1
-                try {
-                    written = current?.write(shorts, 0, n) ?: -1
-                } catch (e: Exception) {
-                    written = -1
-                }
-                if (written >= 0) {
-                    if (written > 0) totalPlayedFrames += n.toLong()
-                    setActive(true)
-                    if (tailFade) {
-                        streaming = false
+                        streaming = true
                         gain = 0f
-                        lastStarvedNs = System.nanoTime()
-                    }
-                } else {
-                    if (!running) break
-                    try {
-                        Thread.sleep(5)
-                    } catch (e: InterruptedException) {
-                        break
                     }
                 }
-            } else {
-                streaming = false
-                gain = 0f
-                lastStarvedNs = System.nanoTime()
-                setActive(false)
+                val n = minOf(blockFrames, maxOf(0, ring.available()))
+                if (n != 0) {
+                    ring.read(floats, n)
+                    val tailFade = n < blockFrames
+                    var i = 0
+                    while (i < n) {
+                        var g = gain + rampStep
+                        if (g > 1f) g = 1f
+                        if (tailFade) {
+                            val remaining = (n - i).toFloat() / fadeFrames.toFloat()
+                            if (remaining < g) g = remaining
+                        }
+                        gain = g
+                        floats[i] = floats[i] * g
+                        i++
+                    }
+                    Pcm.softLimitInPlace(floats, n)
+                    onPlayed?.invoke(floats, n)
+                    Pcm.floatToShort(floats, n, shorts)
+                    try {
+                        val current = synchronized(trackLock) { track }
+                        val written = current?.write(shorts, 0, n) ?: -1
+                        if (written >= 0) {
+                            if (written > 0) totalPlayedFrames += n.toLong()
+                        } else {
+                            if (!running) break
+                            Thread.sleep(5)
+                        }
+                        setActive(true)
+                        if (tailFade) {
+                            streaming = false
+                            gain = 0f
+                            lastStarvedNs = System.nanoTime()
+                        }
+                    } catch (e: Exception) {
+                    }
+                } else {
+                    streaming = false
+                    gain = 0f
+                    lastStarvedNs = System.nanoTime()
+                    setActive(false)
+                }
             }
+        } catch (e: InterruptedException) {
         }
     }
 }

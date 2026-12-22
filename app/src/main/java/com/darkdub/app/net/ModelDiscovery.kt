@@ -7,7 +7,7 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
 object ModelDiscovery {
-    enum class Kind { OK, BAD_KEY, QUOTA, REGION_BLOCKED, MODEL_MISSING, NO_FREE_TIER, OFFLINE, UNKNOWN }
+    enum class Kind { OK, NO_KEY, BAD_KEY, QUOTA, REGION_BLOCKED, MODEL_MISSING, NO_FREE_TIER, OFFLINE, UNKNOWN }
 
     data class RemoteModel(val id: String, val displayName: String)
 

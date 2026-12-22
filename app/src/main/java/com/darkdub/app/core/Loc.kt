@@ -2,12 +2,13 @@ package com.darkdub.app.core
 
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import java.util.Locale
 
 data class UiLanguage(val code: String, val nativeName: String, val isRtl: Boolean = false)
 
 object Loc {
-    val languages: List<UiLanguage> = listOf(
+    val UI_LANGUAGES: List<UiLanguage> = listOf(
         UiLanguage("fa", "فارسی", true),
         UiLanguage("en", "English"),
         UiLanguage("ar", "العربية", true),
@@ -27,61 +28,86 @@ object Loc {
         UiLanguage("ckb", "کوردیی سۆرانی", true)
     )
 
-    private val rtlCodes = setOf("fa", "ku", "ar", "ur", "ckb")
-    private val codeSet = languages.map { it.code }.toSet()
-    private val resourcesCache = mutableMapOf<String, android.content.res.Resources>()
+    // Kept for compatibility with existing UI call sites.
+    val languages: List<UiLanguage> get() = UI_LANGUAGES
+
+    private val SUPPORTED_CODES: Set<String> = UI_LANGUAGES.map { it.code }.toSet()
+    private val RTL_CODES: Set<String> = setOf("fa", "ku")
+    private val cache = HashMap<String, Resources>()
 
     fun defaultUiLang(): String {
         val lang = Locale.getDefault().language.lowercase(Locale.ROOT)
-        val normalized = when (lang) {
-            "in" -> "id"
+        return when (lang) {
+            "in", "id" -> "id"
             "zh" -> "zh-CN"
-            "iw" -> "he"
-            else -> lang
+            "ckb" -> "ckb"
+            else -> if (lang in SUPPORTED_CODES) lang else "en"
         }
-        return if (normalized in codeSet) normalized else "en"
     }
 
     fun normalizeUiLang(raw: String?): String {
-        if (raw.isNullOrBlank()) return defaultUiLang()
-        var candidate = raw.trim().lowercase(Locale.ROOT).replace('_', '-')
-        if (candidate == "in") candidate = "id"
-        if (candidate == "zh" || candidate.startsWith("zh-")) candidate = "zh-CN"
-        if (candidate.length > 2 && candidate[2] == '-') candidate = candidate.substring(0, 2)
-        if (candidate in codeSet) return candidate
-        val primary = candidate.substringBefore('-')
-        val mapped = when (primary) {
-            "in" -> "id"
-            "zh" -> "zh-CN"
-            else -> primary
+        val trimmed = raw?.trim().orEmpty()
+        if (trimmed.isEmpty()) return defaultUiLang()
+        val lower = trimmed.lowercase(Locale.ROOT)
+        return when {
+            lower == "in" || lower.startsWith("in-") || lower == "id" || lower.startsWith("id-") -> "id"
+            lower.startsWith("zh") -> "zh-CN"
+            lower == "ckb" || lower.startsWith("ckb-") -> "ckb"
+            else -> {
+                val primary = lower.substringBefore('-').substringBefore('_')
+                if (primary in SUPPORTED_CODES) primary else "en"
+            }
         }
-        return if (mapped in codeSet) mapped else defaultUiLang()
     }
 
-    fun isRtl(code: String): Boolean =
-        languages.firstOrNull { it.code == normalizeUiLang(code) }?.isRtl
-            ?: code.substringBefore('-') in rtlCodes
+    fun isRtl(code: String): Boolean {
+        val normalized = normalizeUiLang(code)
+        return normalized in RTL_CODES || normalized.substringBefore('-') in RTL_CODES
+    }
+
+    fun locale(code: String): Locale {
+        val normalized = normalizeUiLang(code)
+        return when (normalized) {
+            "id" -> Locale("in")
+            "ckb" -> Locale("ckb")
+            "zh-CN" -> Locale("zh", "CN")
+            else -> Locale.forLanguageTag(normalized)
+        }
+    }
 
     @Synchronized
-    fun resources(context: Context, uiLang: String): android.content.res.Resources {
-        val lang = normalizeUiLang(uiLang)
-        resourcesCache[lang]?.let { return it }
+    fun resources(context: Context, uiLang: String): Resources {
+        val normalized = normalizeUiLang(uiLang)
+        cache[normalized]?.let { return it }
+        val loc = locale(normalized)
         val configuration = Configuration(context.applicationContext.resources.configuration)
-        configuration.setLocale(Locale.forLanguageTag(lang))
+        configuration.setLocale(loc)
+        configuration.setLayoutDirection(loc)
         val res = context.applicationContext.createConfigurationContext(configuration).resources
-        resourcesCache[lang] = res
+        cache[normalized] = res
         return res
     }
 
-    fun string(context: Context, uiLang: String, resId: Int): String = try {
-        resources(context, uiLang).getString(resId)
-    } catch (e: Exception) {
-        context.getString(resId)
-    }
+    fun string(context: Context, uiLang: String, resId: Int): String =
+        try {
+            resources(context, uiLang).getString(resId)
+        } catch (e: Exception) {
+            context.getString(resId)
+        }
 
-    fun string(context: Context, uiLang: String, resId: Int, vararg args: Any): String = try {
-        resources(context, uiLang).getString(resId, *args)
-    } catch (e: Exception) {
-        context.getString(resId, *args)
+    fun string(context: Context, uiLang: String, resId: Int, vararg args: Any): String =
+        try {
+            resources(context, uiLang).getString(resId, *args)
+        } catch (e: Exception) {
+            context.getString(resId, *args)
+        }
+
+    fun uiLabel(code: String): String {
+        for (lang in UI_LANGUAGES) {
+            if (normalizeUiLang(code) == lang.code) {
+                return lang.nativeName
+            }
+        }
+        return code
     }
 }

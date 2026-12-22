@@ -4,86 +4,150 @@ import android.annotation.SuppressLint
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
-import kotlin.math.max
+import android.os.Process
+import android.util.Log
 
 class MicCapture {
-    @Volatile var sampleRate: Int = 16000
+    @Volatile var sampleRate: Int = 0
         private set
     private var record: AudioRecord? = null
     private var thread: Thread? = null
     @Volatile private var running = false
 
-    private fun build(source: Int, rate: Int): AudioRecord {
-        val channel = AudioFormat.CHANNEL_IN_MONO
-        val minBuffer = AudioRecord.getMinBufferSize(rate, channel, AudioFormat.ENCODING_PCM_16BIT)
-        val bufferSize = max(minBuffer * 4, (rate / 5) * 2)
-        return AudioRecord.Builder()
-            .setAudioSource(source)
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setSampleRate(rate)
-                    .setChannelMask(channel)
-                    .build()
-            )
-            .setBufferSizeInBytes(bufferSize)
-            .build()
+    private fun build(source: Int, rate: Int): AudioRecord? {
+        val minBuffer = AudioRecord.getMinBufferSize(
+            rate,
+            AudioFormat.CHANNEL_IN_MONO,
+            AudioFormat.ENCODING_PCM_16BIT
+        )
+        if (minBuffer <= 0) return null
+        val built = try {
+            AudioRecord.Builder()
+                .setAudioSource(source)
+                .setAudioFormat(
+                    AudioFormat.Builder()
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                        .setSampleRate(rate)
+                        .setChannelMask(AudioFormat.CHANNEL_IN_MONO)
+                        .build()
+                )
+                .setBufferSizeInBytes(maxOf(minBuffer * 4, (rate / 5) * 2))
+                .build()
+        } catch (e: Exception) {
+            Log.w("MicCapture", "build failed ($source/$rate): ${e.message}")
+            null
+        }
+        if (built == null || built.state != AudioRecord.STATE_INITIALIZED) {
+            try {
+                built?.release()
+            } catch (e: Exception) {
+            }
+            return null
+        }
+        return built
     }
 
     @SuppressLint("MissingPermission")
-    fun start(onPcm16k: (ByteArray) -> Unit, onLevel: (Float) -> Unit = {}) {
-        stop()
+    fun start(
+        onFloats: (FloatArray, Int) -> Unit,
+        onError: (() -> Unit)? = null
+    ): Boolean {
+        if (running) return true
         val sources = intArrayOf(
             MediaRecorder.AudioSource.VOICE_RECOGNITION,
             MediaRecorder.AudioSource.MIC,
             MediaRecorder.AudioSource.VOICE_COMMUNICATION
         )
         val rates = intArrayOf(16000, 48000, 44100)
-        var chosen: AudioRecord? = null
-        var chosenRate = 16000
-        outer@ for (source in sources) {
+        for (source in sources) {
             for (rate in rates) {
-                try {
-                    val candidate = build(source, rate)
-                    if (candidate.state == AudioRecord.STATE_INITIALIZED) {
-                        chosen = candidate
-                        chosenRate = rate
-                        break@outer
-                    }
-                    candidate.release()
+                val candidate = build(source, rate) ?: continue
+                val started = try {
+                    candidate.startRecording()
+                    candidate.recordingState == AudioRecord.RECORDSTATE_RECORDING
                 } catch (e: Exception) {
-                    // try next combination
+                    Log.w("MicCapture", "startRecording failed ($source/$rate)")
+                    try {
+                        candidate.release()
+                    } catch (ignored: Exception) {
+                    }
+                    false
                 }
-            }
-        }
-        val recorder = chosen ?: throw IllegalStateException("Microphone unavailable")
-        sampleRate = chosenRate
-        record = recorder
-        running = true
-        thread = Thread {
-            val resampler = if (chosenRate != 16000) SincResampler(chosenRate, 16000) else null
-            val frames = max(1, chosenRate / 50)
-            val buffer = ShortArray(frames)
-            try { recorder.startRecording() } catch (e: Exception) { }
-            while (running) {
-                val read = try { recorder.read(buffer, 0, buffer.size) } catch (e: Exception) { -1 }
-                if (read <= 0) {
-                    try { Thread.sleep(10) } catch (e: Exception) { }
+                if (!started) {
+                    try {
+                        candidate.release()
+                    } catch (e: Exception) {
+                    }
                     continue
                 }
-                val chunk = if (read == buffer.size) buffer else buffer.copyOf(read)
-                onLevel(Pcm.level(chunk))
-                val converted = resampler?.process(chunk) ?: chunk
-                onPcm16k(Pcm.shortsToBytes(converted))
+                sampleRate = rate
+                record = candidate
+                running = true
+                val frames = maxOf(1, sampleRate / 50)
+                val shorts = ShortArray(frames)
+                val floats = FloatArray(frames)
+                thread = Thread({
+                    Process.setThreadPriority(PROCESS_PRIORITY_URGENT_AUDIO)
+                    var retries = 0
+                    while (running) {
+                        val read = try {
+                            candidate.read(shorts, 0, shorts.size)
+                        } catch (e: Exception) {
+                            if (running) onError?.invoke()
+                            break
+                        }
+                        if (read > 0) {
+                            retries = 0
+                            for (i in 0 until read) {
+                                floats[i] = shorts[i] / 32768f
+                            }
+                            onFloats(floats, read)
+                        } else if (read == AudioRecord.ERROR_DEAD_OBJECT ||
+                            read == AudioRecord.ERROR_INVALID_OPERATION
+                        ) {
+                            if (running) onError?.invoke()
+                            break
+                        } else {
+                            retries++
+                            if (retries < 20) {
+                                try {
+                                    Thread.sleep(10)
+                                } catch (e: InterruptedException) {
+                                }
+                                while (!running) {
+                                }
+                            } else {
+                                if (running) onError?.invoke()
+                                break
+                            }
+                        }
+                    }
+                }, "mic-capture").apply {
+                    priority = 10
+                    start()
+                }
+                return true
             }
-        }.apply { isDaemon = true; name = "MicCapture"; priority = Thread.MAX_PRIORITY; start() }
+        }
+        return false
     }
 
     fun stop() {
         running = false
-        try { record?.stop() } catch (e: Exception) { }
-        try { record?.release() } catch (e: Exception) { }
-        record = null
+        try {
+            thread?.join(500)
+        } catch (e: InterruptedException) {
+        }
         thread = null
+        val current = record
+        record = null
+        try {
+            current?.stop()
+        } catch (e: Exception) {
+        }
+        try {
+            current?.release()
+        } catch (e: Exception) {
+        }
     }
 }

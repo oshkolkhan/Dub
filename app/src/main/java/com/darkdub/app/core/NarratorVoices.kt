@@ -2,10 +2,10 @@ package com.darkdub.app.core
 
 enum class VoiceGender { MALE, FEMALE }
 
-data class NarratorVoice(val name: String, val gender: VoiceGender, val category: String)
+data class NarratorVoice(val id: String, val gender: VoiceGender, val style: String)
 
 object NarratorVoices {
-    val all: List<NarratorVoice> = listOf(
+    val ALL: List<NarratorVoice> = listOf(
         NarratorVoice("Bodi", VoiceGender.MALE, "tutor"),
         NarratorVoice("Zephyr", VoiceGender.FEMALE, "tutor"),
         NarratorVoice("Koda", VoiceGender.MALE, "commercial"),
@@ -28,14 +28,11 @@ object NarratorVoices {
         NarratorVoice("Zuri", VoiceGender.FEMALE, "professional")
     )
 
-    val categories: List<String> = all.map { it.category }.distinct()
-
-    fun resolveId(raw: String?): String {
-        val trimmed = raw?.trim().orEmpty()
-        if (trimmed.isEmpty()) return "Bodi"
-        return all.firstOrNull { it.name.equals(trimmed, ignoreCase = true) }?.name ?: "Bodi"
+    fun find(id: String?): NarratorVoice? {
+        val query = id?.trim().orEmpty()
+        return ALL.firstOrNull { it.id == query }
     }
 
-    fun byName(name: String): NarratorVoice =
-        all.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: all.first()
+    fun resolveId(id: String?): String =
+        find(id)?.id ?: "Bodi"
 }

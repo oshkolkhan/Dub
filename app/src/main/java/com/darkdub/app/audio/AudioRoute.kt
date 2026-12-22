@@ -1,44 +1,11 @@
 package com.darkdub.app.audio
 
-import android.content.Context
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
+import android.os.Handler
 
 object AudioRoute {
-    const val SPEAKER = "speaker"
-    const val WIRED = "wired"
-    const val BLUETOOTH = "bluetooth"
-    const val HEADSET_MIC = "headset_mic"
-
-    fun current(context: Context): String {
-        val manager = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        return try {
-            val devices = manager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
-            deviceKind(devices)
-        } catch (e: Exception) {
-            SPEAKER
-        }
-    }
-
-    fun deviceKind(devices: Array<out AudioDeviceInfo>): String {
-        devices.forEach { device ->
-            when (device.type) {
-                AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
-                AudioDeviceInfo.TYPE_BLE_HEADSET,
-                AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> return BLUETOOTH
-            }
-        }
-        devices.forEach { device ->
-            when (device.type) {
-                AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
-                AudioDeviceInfo.TYPE_WIRED_HEADSET,
-                AudioDeviceInfo.TYPE_USB_HEADSET -> return WIRED
-            }
-        }
-        return SPEAKER
-    }
-
     /** Priority rank of an output device type; lower is more "personal". */
     fun rank(type: Int): Int = when (type) {
         AudioDeviceInfo.TYPE_HEARING_AID -> 0 // 23
@@ -84,23 +51,24 @@ object AudioRoute {
         return best
     }
 
-    fun watch(context: Context, callback: (String) -> Unit): AudioDeviceCallback {
-        val manager = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    fun watch(manager: AudioManager, handler: Handler, callback: () -> Unit): AudioDeviceCallback {
+        val fire = Runnable { callback() }
         val deviceCallback = object : AudioDeviceCallback() {
             override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) {
-                callback(current(context))
+                if (addedDevices.isNotEmpty()) {
+                    handler.removeCallbacks(fire)
+                    handler.postDelayed(fire, 600)
+                }
             }
+
             override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) {
-                callback(current(context))
+                if (removedDevices.isNotEmpty()) {
+                    handler.removeCallbacks(fire)
+                    handler.postDelayed(fire, 600)
+                }
             }
         }
-        try { manager.registerAudioDeviceCallback(deviceCallback, null) } catch (e: Exception) { }
-        callback(current(context))
+        manager.registerAudioDeviceCallback(deviceCallback, handler)
         return deviceCallback
-    }
-
-    fun unwatch(context: Context, callback: AudioDeviceCallback) {
-        val manager = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        try { manager.unregisterAudioDeviceCallback(callback) } catch (e: Exception) { }
     }
 }
