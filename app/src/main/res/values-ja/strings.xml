@@ -1,8 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="about_license">AigoldenLiveDub 1.0 · AIGolden 制作。キーは端末内に暗号化保存。</string>
-    <string name="about_role">AIGolden スタジオ · AI 音声吹き替え</string>
-    <string name="about_telegram">Telegram</string>
-    <string name="about_youtube">YouTube</string>
+<resources><string name="about_license">Darkdub 1.0 · Darkdub 制作。キーは端末内に暗号化保存。</string>
+    <string name="about_role">Darkdub スタジオ · AI 音声吹き替え</string>
     <string name="api_issue_simple">キーに問題があるか接続できません。</string>
     <string name="api_key">アクセスキー</string>
     <string name="api_key_help">Google AI Studio で無料キーを作成します。端末内に暗号化保存されます。</string>
@@ -10,7 +8,7 @@
     <string name="api_ok_simple">キーは正常で今すぐ使用できます。</string>
     <string name="api_test">キーを確認</string>
     <string name="api_testing">確認中…</string>
-    <string name="app_name">AigoldenLiveDub</string>
+    <string name="app_name">Darkdub</string>
     <string name="app_tagline">動画や音声を瞬時に AI リアルタイム吹き替え</string>
     <string name="app_version">バージョン 1.0</string>
     <string name="audio_source">録音ミックス</string>
@@ -65,7 +63,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="files_play">再生</string>
     <string name="files_refresh">更新</string>
     <string name="files_share">共有</string>
-    <string name="files_subtitle">Download/AIGolden に保存された音声</string>
+    <string name="files_subtitle">Download/Darkdub に保存された音声</string>
     <string name="fixed_voice_hint">単一話者動画で声の性別を固定したい場合におすすめです。</string>
     <string name="fixed_voice_picker_label">ナレーター音声を選択</string>
     <string name="fixed_voice_single_speaker_note">単一話者動画向け：すべてのセリフが選択した音声で再生されます。</string>
@@ -76,7 +74,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="home_shortcut_hint">Some launchers keep APK installs only in All Apps. Tap to pin a shortcut directly to your Home screen.</string>
     <string name="home_shortcut_requested">Tap “Add” on the system prompt to pin the icon.</string>
     <string name="home_shortcut_title">Add Home screen icon</string>
-    <string name="home_shortcut_unsupported">Drag AigoldenLiveDub from your All Apps drawer to place it on your Home screen.</string>
+    <string name="home_shortcut_unsupported">Drag Darkdub from your All Apps drawer to place it on your Home screen.</string>
     <string name="in_progress">処理しています</string>
     <string name="indeterminate">一部 ON</string>
     <string name="key_missing_prompt">開始前に設定でアクセスキーを追加してください。</string>
@@ -112,7 +110,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="notification_saved_title">吹き替え録音を保存しました</string>
     <string name="notification_saving">録音を保存中…</string>
     <string name="notification_stop">停止</string>
-    <string name="notification_title">AigoldenLiveDub 実行中</string>
+    <string name="notification_title">Darkdub 実行中</string>
     <string name="open_settings">設定</string>
     <string name="original_level">ミックス内の背景音量</string>
     <string name="original_volume">元の音声</string>
@@ -125,15 +123,15 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="ready_cue_toggle">準備完了の音声合図</string>
     <string name="ready_cue_toggle_hint">音声接続が完了するとすぐ音とアナウンスで再生タイミングを知らせます。</string>
     <string name="save_audio">吹き替えを自動保存</string>
-    <string name="save_audio_hint">吹き替え音声を自動で Download/AIGolden に保存します。</string>
+    <string name="save_audio_hint">吹き替え音声を自動で Download/Darkdub に保存します。</string>
     <string name="save_key_device">端末にキーを保存</string>
     <string name="save_key_device_hint">キーを端末内に暗号化保存します。オフで今回のみ使用。</string>
     <string name="save_mix_original_hint">初期設定はオフ（吹き替え音声のみ）。オンにすると保存音声に背景音を加えます。</string>
     <string name="save_mix_original_toggle">元動画の音声を含める</string>
-    <string name="saved_files">Download/AIGolden の録音</string>
+    <string name="saved_files">Download/Darkdub の録音</string>
     <string name="search_languages">言語を検索…</string>
     <string name="search_voices">音声またはスタイルを検索…</string>
-    <string name="section_about">AIGolden スタジオ</string>
+    <string name="section_about">Darkdub スタジオ</string>
     <string name="section_engine">音声エンジンと開始合図</string>
     <string name="section_key">API 認証</string>
     <string name="section_outputs">録音と表示</string>
@@ -192,5 +190,5 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_3_body">合図が出たら動画を再生し、ライブ吹き替えと自動保存を楽しめます。</string>
     <string name="welcome_step_3_title">3. ゴールドメダルをタップ</string>
     <string name="welcome_subtitle">端末上のあらゆる動画・音声アプリに対応したリアルタイム AI 吹き替え。</string>
-    <string name="welcome_title">AigoldenLiveDub へようこそ</string>
+    <string name="welcome_title">Darkdub へようこそ</string>
 </resources>

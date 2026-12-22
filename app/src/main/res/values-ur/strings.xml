@@ -1,8 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="about_license">AigoldenLiveDub 1.0 · AIGolden کی تخلیق۔ کلید صرف آپ کے فون پر محفوظ رہتی ہے۔</string>
-    <string name="about_role">AIGolden اسٹوڈیو · اے آئی وائس ڈبنگ</string>
-    <string name="about_telegram">Telegram</string>
-    <string name="about_youtube">YouTube</string>
+<resources><string name="about_license">Darkdub 1.0 · Darkdub کی تخلیق۔ کلید صرف آپ کے فون پر محفوظ رہتی ہے۔</string>
+    <string name="about_role">Darkdub اسٹوڈیو · اے آئی وائس ڈبنگ</string>
     <string name="api_issue_simple">کلید میں مسئلہ ہے یا رابطہ نہیں ہو سکا۔</string>
     <string name="api_key">رسائی کلید</string>
     <string name="api_key_help">Google AI Studio سے مفت کلید بنائیں؛ یہ صرف آپ کے فون پر انکرپٹڈ محفوظ رہتی ہے۔</string>
@@ -10,7 +8,7 @@
     <string name="api_ok_simple">کلید درست ہے اور کام کر رہی ہے۔</string>
     <string name="api_test">کلید چیک کریں</string>
     <string name="api_testing">جانچ جاری ہے…</string>
-    <string name="app_name">AigoldenLiveDub</string>
+    <string name="app_name">Darkdub</string>
     <string name="app_tagline">کسی بھی ویڈیو یا آڈیو کے لیے فوری اے آئی وائس ڈبنگ</string>
     <string name="app_version">ورژن 1.0</string>
     <string name="audio_source">ریکارڈنگ مکس</string>
@@ -65,7 +63,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="files_play">چلائیں</string>
     <string name="files_refresh">تازہ کریں</string>
     <string name="files_share">شیئر کریں</string>
-    <string name="files_subtitle">Download/AIGolden میں محفوظ آڈیو</string>
+    <string name="files_subtitle">Download/Darkdub میں محفوظ آڈیو</string>
     <string name="fixed_voice_hint">ایک مقرر والی ویڈیوز کے لیے موزوں تاکہ آواز کی جنس نہ بدلے۔</string>
     <string name="fixed_voice_picker_label">راوی کی آواز منتخب کریں</string>
     <string name="fixed_voice_single_speaker_note">ایک مقرر والی ویڈیوز کے لیے بہترین: پوری ویڈیو اسی آواز میں ڈب ہوگی۔</string>
@@ -76,7 +74,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="home_shortcut_hint">Some launchers keep APK installs only in All Apps. Tap to pin a shortcut directly to your Home screen.</string>
     <string name="home_shortcut_requested">Tap “Add” on the system prompt to pin the icon.</string>
     <string name="home_shortcut_title">Add Home screen icon</string>
-    <string name="home_shortcut_unsupported">Drag AigoldenLiveDub from your All Apps drawer to place it on your Home screen.</string>
+    <string name="home_shortcut_unsupported">Drag Darkdub from your All Apps drawer to place it on your Home screen.</string>
     <string name="in_progress">پیشرفت میں</string>
     <string name="indeterminate">جزوی طور پر چیک کردہ</string>
     <string name="key_missing_prompt">شروع کرنے سے پہلے سیٹنگز میں اپنی کلید شامل کریں۔</string>
@@ -112,7 +110,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="notification_saved_title">ڈبنگ ریکارڈنگ محفوظ ہوگئی</string>
     <string name="notification_saving">آڈیو محفوظ ہو رہا ہے…</string>
     <string name="notification_stop">روکیں</string>
-    <string name="notification_title">AigoldenLiveDub فعال ہے</string>
+    <string name="notification_title">Darkdub فعال ہے</string>
     <string name="open_settings">سیٹنگز</string>
     <string name="original_level">محفوظ فائل میں پسِ منظر کی آواز</string>
     <string name="original_volume">اصل آواز</string>
@@ -125,15 +123,15 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="ready_cue_toggle">تیاری کی صوتی اطلاع</string>
     <string name="ready_cue_toggle_hint">رابطہ قائم ہوتے ہی ویڈیو چلانے کے لیے مختصر صوتی اشارہ دیتا ہے۔</string>
     <string name="save_audio">ڈبنگ خودکار محفوظ کریں</string>
-    <string name="save_audio_hint">ڈب کی گئی ریکارڈنگ خودکار طور پر Download/AIGolden میں محفوظ کرتا ہے۔</string>
+    <string name="save_audio_hint">ڈب کی گئی ریکارڈنگ خودکار طور پر Download/Darkdub میں محفوظ کرتا ہے۔</string>
     <string name="save_key_device">کلید ڈیوائس پر محفوظ رکھیں</string>
     <string name="save_key_device_hint">کلید انکرپٹ کر کے محفوظ رکھتا ہے؛ ایک بار کے لیے بند کریں۔</string>
     <string name="save_mix_original_hint">عام طور پر بند ہے (صرف ڈبنگ آواز)۔ محفوظ فائل میں ہلکی پس منظر آواز کے لیے آن کریں۔</string>
     <string name="save_mix_original_toggle">اصل ویڈیو کی آواز شامل کریں</string>
-    <string name="saved_files">Download/AIGolden میں ریکارڈنگز</string>
+    <string name="saved_files">Download/Darkdub میں ریکارڈنگز</string>
     <string name="search_languages">زبان تلاش کریں…</string>
     <string name="search_voices">آواز یا انداز تلاش کریں…</string>
-    <string name="section_about">AIGolden اسٹوڈیو</string>
+    <string name="section_about">Darkdub اسٹوڈیو</string>
     <string name="section_engine">آواز اور تیاری کی اطلاع</string>
     <string name="section_key">رسائی کی اجازت اور کلید</string>
     <string name="section_outputs">ریکارڈنگ اور ڈسپلے</string>
@@ -192,5 +190,5 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_3_body">اشارہ ملنے پر ویڈیو چلائیں اور خودکار آڈیو ریکارڈنگ محفوظ کریں۔</string>
     <string name="welcome_step_3_title">3. سنہری میڈیلین دبائیں</string>
     <string name="welcome_subtitle">آپ کے فون کی کسی بھی ویڈیو یا آڈیو ایپ کے لیے حقیقی وقت میں اے آئی وائس ڈبنگ۔</string>
-    <string name="welcome_title">AigoldenLiveDub میں خوش آمدید</string>
+    <string name="welcome_title">Darkdub میں خوش آمدید</string>
 </resources>

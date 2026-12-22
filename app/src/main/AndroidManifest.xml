@@ -14,7 +14,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
-        android:name="com.qwaicode.dobleparsi.App"
+        android:name="com.darkdub.app.App"
         android:allowBackup="false"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -26,11 +26,11 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AIGolden"
+        android:theme="@style/Theme.Darkdub"
         android:usesCleartextTraffic="false">
 
         <activity
-            android:name="com.qwaicode.dobleparsi.MainActivity"
+            android:name="com.darkdub.app.MainActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
             android:exported="true"
             android:launchMode="singleTask">
@@ -41,14 +41,14 @@
         </activity>
 
         <service
-            android:name="com.qwaicode.dobleparsi.service.DubService"
+            android:name="com.darkdub.app.service.DubService"
             android:exported="false"
             android:foregroundServiceType="mediaProjection|microphone"
             android:stopWithTask="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.aistudio.aigoldenlivedub.mrzvkp.fileprovider"
+            android:authorities="com.darkdub.app.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
@@ -58,7 +58,7 @@
 
         <provider
             android:name="androidx.startup.InitializationProvider"
-            android:authorities="com.aistudio.aigoldenlivedub.mrzvkp.androidx-startup"
+            android:authorities="com.darkdub.app.androidx-startup"
             android:exported="false">
             <meta-data
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"

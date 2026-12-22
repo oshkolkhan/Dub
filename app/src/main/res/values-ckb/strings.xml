@@ -1,8 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="about_license">بەرهەمی AIGolden · وەشانی ١.٠ بە هەڵگرتنی شفرەکراو لەسەر مۆبایل.</string>
-    <string name="about_role">ستۆدیۆی AIGolden · دۆبلاژی زیرەکی دەنگ</string>
-    <string name="about_telegram">Telegram</string>
-    <string name="about_youtube">YouTube</string>
+<resources><string name="about_license">بەرهەمی Darkdub · وەشانی ١.٠ بە هەڵگرتنی شفرەکراو لەسەر مۆبایل.</string>
+    <string name="about_role">ستۆدیۆی Darkdub · دۆبلاژی زیرەکی دەنگ</string>
     <string name="api_issue_simple">کلیل کێشەی هەیە یان پەیوەندی ناکرێت.</string>
     <string name="api_key">کلیلی دەستگەیشتن</string>
     <string name="api_key_help">کلیلی خۆڕایی لە Google AI Studio دروست بکە؛ تەنیا لەسەر مۆبایلەکەت شفرەکراو دەمێنێتەوە.</string>
@@ -10,7 +8,7 @@
     <string name="api_ok_simple">کلیل دروستە و ئامادەیە بۆ کارکردن.</string>
     <string name="api_test">پشکنینی کلیل</string>
     <string name="api_testing">دەپشکنرێت…</string>
-    <string name="app_name">AigoldenLiveDub</string>
+    <string name="app_name">Darkdub</string>
     <string name="app_tagline">دۆبلاژی دەستبەجێ و زیرەک بۆ هەر ڤیدیۆ و دەنگێک</string>
     <string name="app_version">وەشانی ١.٠</string>
     <string name="audio_source">تێکەڵەی تۆمارکردن</string>
@@ -54,7 +52,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="files_play">لێدان</string>
     <string name="files_refresh">نوێکردنەوە</string>
     <string name="files_share">هاوبەشکردن</string>
-    <string name="files_subtitle">تۆمارە دەنگییەکان لە Download/AIGolden</string>
+    <string name="files_subtitle">تۆمارە دەنگییەکان لە Download/Darkdub</string>
     <string name="fixed_voice_hint">گونجاوە بۆ ڤیدیۆی تاک-قسەکەر بۆ پاراستنی ڕەگەزی دەنگ؛ بە کوژاوی خۆکارانە دەگونجێنرێت.</string>
     <string name="fixed_voice_picker_label">هەڵبژاردنی دەنگی گێڕەوە</string>
     <string name="fixed_voice_single_speaker_note">باشترین بۆ ڤیدیۆی تاک-قسەکەر: هەموو ڕستەکان بەم دەنگە دەخوێنرێنەوە.</string>
@@ -65,7 +63,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="home_shortcut_hint">Some launchers keep APK installs only in All Apps. Tap to pin a shortcut directly to your Home screen.</string>
     <string name="home_shortcut_requested">Tap “Add” on the system prompt to pin the icon.</string>
     <string name="home_shortcut_title">Add Home screen icon</string>
-    <string name="home_shortcut_unsupported">Drag AigoldenLiveDub from your All Apps drawer to place it on your Home screen.</string>
+    <string name="home_shortcut_unsupported">Drag Darkdub from your All Apps drawer to place it on your Home screen.</string>
     <string name="key_missing_prompt">پێش دەستپێکردن کلیلی دەستگەیشتن لە ڕێکخستنەکان زیاد بکە.</string>
     <string name="mic_dub_busy_other_mode">App audio dubbing is active. Stop it first before starting Voice mode.</string>
     <string name="mic_dub_headset_active">Earphones connected — full-duplex live dubbing active.</string>
@@ -95,7 +93,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="notification_saved_title">دەنگی دۆبلاژ پاشەکەوت کرا</string>
     <string name="notification_saving">پاشەکەوتکردنی دەنگ…</string>
     <string name="notification_stop">وەستان</string>
-    <string name="notification_title">AigoldenLiveDub چالاکە</string>
+    <string name="notification_title">Darkdub چالاکە</string>
     <string name="open_settings">ڕێکخستنەکان</string>
     <string name="original_level">ئاستی دەنگی پاشبنەما لە فایلدا</string>
     <string name="original_volume">دەنگی ڕەسەن</string>
@@ -106,15 +104,15 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="ready_cue_toggle">ئاگادارکەرەوەی دەنگی ئامادەبوون</string>
     <string name="ready_cue_toggle_hint">هەر کە پەیوەندی دروست بوو، بە زەنگ و دەنگ کاتی لێدانی ڤیدیۆت پێدەڵێت.</string>
     <string name="save_audio">پاشەکەوتی خۆکاری دۆبلاژ</string>
-    <string name="save_audio_hint">دەنگی دۆبلاژ خۆکار لە Download/AIGolden پاشەکەوت دەکات.</string>
+    <string name="save_audio_hint">دەنگی دۆبلاژ خۆکار لە Download/Darkdub پاشەکەوت دەکات.</string>
     <string name="save_key_device">هێشتنەوەی کلیل لەسەر ئامێر</string>
     <string name="save_key_device_hint">کلیل بە شفرەکراوی هەڵدەگرێت؛ بیکوژێنەرەوە بۆ تەنیا یەک جار.</string>
     <string name="save_mix_original_hint">بە شێوەی بنەڕەتی کوژاوەیە (تەنها دەنگی دۆبلاژ). داگیرساندنی دەنگی پاشبنەماش تۆمار دەکات.</string>
     <string name="save_mix_original_toggle">تێکەڵکردنی دەنگی سەرەکی ڤیدیۆ</string>
-    <string name="saved_files">تۆمارەکان لە Download/AIGolden</string>
+    <string name="saved_files">تۆمارەکان لە Download/Darkdub</string>
     <string name="search_languages">گەڕان بۆ زمان…</string>
     <string name="search_voices">گەڕان بۆ ناو یان شێواز…</string>
-    <string name="section_about">ستۆدیۆی AIGolden</string>
+    <string name="section_about">ستۆدیۆی Darkdub</string>
     <string name="section_engine">بزوێنەری دەنگ و ئاگادارکەرەوە</string>
     <string name="section_key">مۆڵەت و کلیلی دەستگەیشتن</string>
     <string name="section_outputs">تۆمارکردن و نیشاندان</string>
@@ -163,5 +161,5 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_3_body">کاتێک ئامادە بوو ڤیدیۆکە لێبدە بۆ دۆبلاژی ڕاستەوخۆ و پاشەکەوتکردنی دەنگ.</string>
     <string name="welcome_step_3_title">٣. دەست لە مەدالیا زێڕینەکە بدە</string>
     <string name="welcome_subtitle">دۆبلاژی دەنگی ڕاستەوخۆ بە زیرەکی دەستکرد بۆ هەر ڤیدیۆ و ئەپێک.</string>
-    <string name="welcome_title">بەخێربێیت بۆ AigoldenLiveDub</string>
+    <string name="welcome_title">بەخێربێیت بۆ Darkdub</string>
 </resources>

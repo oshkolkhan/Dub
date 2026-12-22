@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.qwaicode.dobleparsi"
+    namespace = "com.darkdub.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.aistudio.aigoldenlivedub.mrzvkp"
+        applicationId = "com.darkdub.app"
         minSdk = 29
         targetSdk = 35
         versionCode = 10500

@@ -1,4 +1,4 @@
-name: Build LiveDub APK
+name: Build Darkdub APK
 
 on:
   push:
@@ -59,14 +59,14 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LiveDub-debug
+          name: Darkdub-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
       - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: LiveDub-release
+          name: Darkdub-release
           path: app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
 

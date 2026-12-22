@@ -1,8 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="about_license">AigoldenLiveDub 1.0 · AIGolden tarafından geliştirildi. Anahtarlar cihazınızda şifreli tutulur.</string>
-    <string name="about_role">AIGolden Stüdyosu · Yapay Zekâ Dublaj</string>
-    <string name="about_telegram">Telegram</string>
-    <string name="about_youtube">YouTube</string>
+<resources><string name="about_license">Darkdub 1.0 · Darkdub tarafından geliştirildi. Anahtarlar cihazınızda şifreli tutulur.</string>
+    <string name="about_role">Darkdub Stüdyosu · Yapay Zekâ Dublaj</string>
     <string name="api_issue_simple">Anahtarda sorun var veya bağlanılamıyor.</string>
     <string name="api_key">Erişim Anahtarı</string>
     <string name="api_key_help">"Google AI Studio\'dan ücretsiz bir anahtar oluşturun; telefonunuzda şifreli saklanır."</string>
@@ -10,7 +8,7 @@
     <string name="api_ok_simple">Anahtar sağlıklı ve kullanıma hazır.</string>
     <string name="api_test">Anahtarı Doğrula</string>
     <string name="api_testing">Doğrulanıyor…</string>
-    <string name="app_name">AigoldenLiveDub</string>
+    <string name="app_name">Darkdub</string>
     <string name="app_tagline">Her video ve ses için anında yapay zekâ dublajı</string>
     <string name="app_version">Sürüm 1.0</string>
     <string name="audio_source">Kayıt Karışımı</string>
@@ -65,7 +63,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="files_play">Oynat</string>
     <string name="files_refresh">Yenile</string>
     <string name="files_share">Paylaş</string>
-    <string name="files_subtitle">Download/AIGolden içindeki ses kayıtları</string>
+    <string name="files_subtitle">Download/Darkdub içindeki ses kayıtları</string>
     <string name="fixed_voice_hint">Ses cinsiyetinin değişmemesi için tek konuşmacılı videolarda önerilir.</string>
     <string name="fixed_voice_picker_label">Anlatıcı sesi seç</string>
     <string name="fixed_voice_single_speaker_note">Tek konuşmacılı videolar için en iyisidir: tüm video bu sesle dublajlanır.</string>
@@ -76,7 +74,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="home_shortcut_hint">Some launchers keep APK installs only in All Apps. Tap to pin a shortcut directly to your Home screen.</string>
     <string name="home_shortcut_requested">Tap “Add” on the system prompt to pin the icon.</string>
     <string name="home_shortcut_title">Add Home screen icon</string>
-    <string name="home_shortcut_unsupported">Drag AigoldenLiveDub from your All Apps drawer to place it on your Home screen.</string>
+    <string name="home_shortcut_unsupported">Drag Darkdub from your All Apps drawer to place it on your Home screen.</string>
     <string name="in_progress">Devam ediyor</string>
     <string name="indeterminate">Kısmi olarak kontrol edildi</string>
     <string name="key_missing_prompt">Başlamadan önce Ayarlar’a erişim anahtarınızı ekleyin.</string>
@@ -112,7 +110,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="notification_saved_title">Dublaj kaydı saklandı</string>
     <string name="notification_saving">Kayıt saklanıyor…</string>
     <string name="notification_stop">Durdur</string>
-    <string name="notification_title">AigoldenLiveDub etkin</string>
+    <string name="notification_title">Darkdub etkin</string>
     <string name="open_settings">Ayarlar</string>
     <string name="original_level">Kayıttaki arka plan video seviyesi</string>
     <string name="original_volume">Orijinal Ses</string>
@@ -125,15 +123,15 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="ready_cue_toggle">Sesli hazır uyarısı</string>
     <string name="ready_cue_toggle_hint">Bağlantı kurulur kurulmaz videoyu başlatmanız için kısa sesli bildirim verir.</string>
     <string name="save_audio">Dublajı otomatik kaydet</string>
-    <string name="save_audio_hint">Dublaj kaydını otomatik olarak Download/AIGolden klasöründe saklar.</string>
+    <string name="save_audio_hint">Dublaj kaydını otomatik olarak Download/Darkdub klasöründe saklar.</string>
     <string name="save_key_device">Anahtarı cihazda tut</string>
     <string name="save_key_device_hint">Anahtarınızı yerel olarak şifreli saklar; tek seferlik kullanım için kapatın.</string>
     <string name="save_mix_original_hint">Varsayılan olarak kapalıdır (yalnızca dublaj). Açarsanız arka plan sesi de kayda eklenir.</string>
     <string name="save_mix_original_toggle">Orijinal video sesini ekle</string>
-    <string name="saved_files">Download/AIGolden kayıtları</string>
+    <string name="saved_files">Download/Darkdub kayıtları</string>
     <string name="search_languages">Dil ara…</string>
     <string name="search_voices">Ses veya stil ara…</string>
-    <string name="section_about">AIGolden Stüdyosu</string>
+    <string name="section_about">Darkdub Stüdyosu</string>
     <string name="section_engine">Ses ve Hazır Bildirimi</string>
     <string name="section_key">API Yetkilendirmesi</string>
     <string name="section_outputs">Kayıt ve Görünüm</string>
@@ -192,5 +190,5 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_3_body">Hazır uyarısı geldiğinde videoyu oynatın ve ses kayıtlarını otomatik saklayın.</string>
     <string name="welcome_step_3_title">3. Altın madalyona dokunun</string>
     <string name="welcome_subtitle">Telefonunuzdaki her video veya ses uygulaması için gerçek zamanlı yapay zekâ dublajı.</string>
-    <string name="welcome_title">AigoldenLiveDub’a Hoş Geldiniz</string>
+    <string name="welcome_title">Darkdub’a Hoş Geldiniz</string>
 </resources>

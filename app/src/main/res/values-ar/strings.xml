@@ -1,8 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="about_license">تصميم AIGolden · الإصدار ١.٠ مع حفظ آمن ومشفّر للمفتاح على جهازك.</string>
-    <string name="about_role">استوديو AIGolden · أدوات الدبلجة الصوتية</string>
-    <string name="about_telegram">Telegram</string>
-    <string name="about_youtube">YouTube</string>
+<resources><string name="about_license">تصميم Darkdub · الإصدار ١.٠ مع حفظ آمن ومشفّر للمفتاح على جهازك.</string>
+    <string name="about_role">استوديو Darkdub · أدوات الدبلجة الصوتية</string>
     <string name="api_issue_simple">المفتاح به مشكلة أو يتعذر اتصاله.</string>
     <string name="api_key">مفتاح الوصول</string>
     <string name="api_key_help">أنشئ مفتاحًا مجانيًا في Google AI Studio؛ يُحفظ مشفّرًا على جهازك فقط.</string>
@@ -10,7 +8,7 @@
     <string name="api_ok_simple">المفتاح سليم وجاهز للاستخدام.</string>
     <string name="api_test">فحص المفتاح</string>
     <string name="api_testing">جارٍ الفحص…</string>
-    <string name="app_name">AigoldenLiveDub</string>
+    <string name="app_name">Darkdub</string>
     <string name="app_tagline">دبلجة صوتية فورية بالذكاء الاصطناعي لأي فيديو أو صوت</string>
     <string name="app_version">الإصدار ١.٠</string>
     <string name="audio_source">مزيج التسجيل</string>
@@ -65,7 +63,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="files_play">تشغيل</string>
     <string name="files_refresh">تحديث</string>
     <string name="files_share">مشاركة</string>
-    <string name="files_subtitle">التسجيلات الصوتية في Download/AIGolden</string>
+    <string name="files_subtitle">التسجيلات الصوتية في Download/Darkdub</string>
     <string name="fixed_voice_hint">موصى به لمقاطع المتحدث الواحد لتجنب تغير جنس الصوت؛ عند إيقافه يُطابَق الصوت تلقائياً.</string>
     <string name="fixed_voice_picker_label">اختر المعلّق الصوتي</string>
     <string name="fixed_voice_single_speaker_note">الأفضل لمقاطع المتحدث الواحد: يُدبلج كامل المقطع بهذا الصوت المختار.</string>
@@ -76,7 +74,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="home_shortcut_hint">Some launchers keep APK installs only in All Apps. Tap to pin a shortcut directly to your Home screen.</string>
     <string name="home_shortcut_requested">Tap “Add” on the system prompt to pin the icon.</string>
     <string name="home_shortcut_title">Add Home screen icon</string>
-    <string name="home_shortcut_unsupported">Drag AigoldenLiveDub from your All Apps drawer to place it on your Home screen.</string>
+    <string name="home_shortcut_unsupported">Drag Darkdub from your All Apps drawer to place it on your Home screen.</string>
     <string name="in_progress">قيد التقدم</string>
     <string name="indeterminate">تم وضع علامة في المربّع بشكل جزئي</string>
     <string name="key_missing_prompt">أضف مفتاح الوصول في الإعدادات قبل البدء.</string>
@@ -112,7 +110,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="notification_saved_title">تم حفظ تسجيل الدبلجة</string>
     <string name="notification_saving">جارٍ حفظ الصوت…</string>
     <string name="notification_stop">إيقاف</string>
-    <string name="notification_title">AigoldenLiveDub قيد التشغيل</string>
+    <string name="notification_title">Darkdub قيد التشغيل</string>
     <string name="open_settings">الإعدادات</string>
     <string name="original_level">نسبة الصوت الخلفي في الملف</string>
     <string name="original_volume">الصوت الأصلي</string>
@@ -125,15 +123,15 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="ready_cue_toggle">تنبيه صوتي للجاهزية</string>
     <string name="ready_cue_toggle_hint">يُصدر نغمة وإشعارًا صوتيًا فور جاهزية الاتصال لتشغيل الفيديو.</string>
     <string name="save_audio">حفظ تلقائي للدبلجة</string>
-    <string name="save_audio_hint">يحفظ تسجيل الدبلجة تلقائيًا داخل مجلد Download/AIGolden.</string>
+    <string name="save_audio_hint">يحفظ تسجيل الدبلجة تلقائيًا داخل مجلد Download/Darkdub.</string>
     <string name="save_key_device">حفظ المفتاح على الهاتف</string>
     <string name="save_key_device_hint">يحفظ مفتاحك مشفّرًا للمرات القادمة؛ أوقفه للاستخدام لمرة واحدة.</string>
     <string name="save_mix_original_hint">متوقف افتراضياً (صوت الدبلجة فقط). فعّله لدمج صوت خلفية خفيف في الملفات المحفوظة.</string>
     <string name="save_mix_original_toggle">تضمين صوت الفيديو الأصلي</string>
-    <string name="saved_files">التسجيلات في Download/AIGolden</string>
+    <string name="saved_files">التسجيلات في Download/Darkdub</string>
     <string name="search_languages">ابحث عن لغة…</string>
     <string name="search_voices">ابحث عن صوت أو أسلوب…</string>
-    <string name="section_about">استوديو AIGolden</string>
+    <string name="section_about">استوديو Darkdub</string>
     <string name="section_engine">محرك الصوت والتنبيه</string>
     <string name="section_key">إذن الوصول والمفتاح</string>
     <string name="section_outputs">التسجيل والعرض</string>
@@ -192,5 +190,5 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_3_body">شغّل الفيديو عند سماع التنبيه للاستمتاع بالدبلجة الفورية وحفظ الصوت.</string>
     <string name="welcome_step_3_title">٣. المس الميدالية الذهبية</string>
     <string name="welcome_subtitle">دبلجة صوتية فورية بالذكاء الاصطناعي لأي فيديو أو تطبيق على هاتفك.</string>
-    <string name="welcome_title">مرحبًا بك في AigoldenLiveDub</string>
+    <string name="welcome_title">مرحبًا بك في Darkdub</string>
 </resources>

@@ -1,8 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="about_license">AigoldenLiveDub 1.0 · Karya AIGolden. Penyimpanan kunci terenkripsi di perangkat.</string>
-    <string name="about_role">Studio AIGolden · Sulih Suara AI</string>
-    <string name="about_telegram">Telegram</string>
-    <string name="about_youtube">YouTube</string>
+<resources><string name="about_license">Darkdub 1.0 · Karya Darkdub. Penyimpanan kunci terenkripsi di perangkat.</string>
+    <string name="about_role">Studio Darkdub · Sulih Suara AI</string>
     <string name="api_issue_simple">Kunci bermasalah atau gagal terhubung.</string>
     <string name="api_key">Kunci Akses</string>
     <string name="api_key_help">Buat kunci gratis di Google AI Studio. Tersimpan terenkripsi hanya di ponsel Anda.</string>
@@ -10,7 +8,7 @@
     <string name="api_ok_simple">Kunci sehat dan siap dipakai.</string>
     <string name="api_test">Cek Kunci</string>
     <string name="api_testing">Memeriksa…</string>
-    <string name="app_name">AigoldenLiveDub</string>
+    <string name="app_name">Darkdub</string>
     <string name="app_tagline">Sulih suara AI seketika untuk video atau audio apa saja</string>
     <string name="app_version">Versi 1.0</string>
     <string name="audio_source">Campuran Rekaman</string>
@@ -65,7 +63,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="files_play">Putar</string>
     <string name="files_refresh">Segarkan</string>
     <string name="files_share">Bagikan</string>
-    <string name="files_subtitle">Rekaman audio tersimpan di Download/AIGolden</string>
+    <string name="files_subtitle">Rekaman audio tersimpan di Download/Darkdub</string>
     <string name="fixed_voice_hint">Disarankan untuk video satu pembicara agar gender suara tidak berubah.</string>
     <string name="fixed_voice_picker_label">Pilih suara narator</string>
     <string name="fixed_voice_single_speaker_note">Terbaik untuk satu pembicara: seluruh video memakai suara pilihan ini.</string>
@@ -76,7 +74,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="home_shortcut_hint">Some launchers keep APK installs only in All Apps. Tap to pin a shortcut directly to your Home screen.</string>
     <string name="home_shortcut_requested">Tap “Add” on the system prompt to pin the icon.</string>
     <string name="home_shortcut_title">Add Home screen icon</string>
-    <string name="home_shortcut_unsupported">Drag AigoldenLiveDub from your All Apps drawer to place it on your Home screen.</string>
+    <string name="home_shortcut_unsupported">Drag Darkdub from your All Apps drawer to place it on your Home screen.</string>
     <string name="in_progress">Dalam proses</string>
     <string name="indeterminate">Diperiksa sebagian</string>
     <string name="key_missing_prompt">Tambahkan kunci akses di Setelan sebelum memulai.</string>
@@ -112,7 +110,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="notification_saved_title">Rekaman sulih suara tersimpan</string>
     <string name="notification_saving">Menyimpan rekaman…</string>
     <string name="notification_stop">Berhenti</string>
-    <string name="notification_title">AigoldenLiveDub aktif</string>
+    <string name="notification_title">Darkdub aktif</string>
     <string name="open_settings">Setelan</string>
     <string name="original_level">Level audio latar di rekaman</string>
     <string name="original_volume">Suara Asli</string>
@@ -125,15 +123,15 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="ready_cue_toggle">Isyarat suara siap</string>
     <string name="ready_cue_toggle_hint">Berbunyi dan memberi tahu saat koneksi suara siap agar Anda bisa memutar video.</string>
     <string name="save_audio">Simpan otomatis sulih suara</string>
-    <string name="save_audio_hint">Menyimpan rekaman sulih suara secara otomatis di Download/AIGolden.</string>
+    <string name="save_audio_hint">Menyimpan rekaman sulih suara secara otomatis di Download/Darkdub.</string>
     <string name="save_key_device">Simpan kunci di perangkat</string>
     <string name="save_key_device_hint">Menyimpan kunci terenkripsi secara lokal; matikan untuk sekali pakai.</string>
     <string name="save_mix_original_hint">Mati secara default (suara sulih saja). Aktifkan untuk mencampur suara latar.</string>
     <string name="save_mix_original_toggle">Sertakan audio video asli</string>
-    <string name="saved_files">Rekaman di Download/AIGolden</string>
+    <string name="saved_files">Rekaman di Download/Darkdub</string>
     <string name="search_languages">Cari bahasa…</string>
     <string name="search_voices">Cari suara atau gaya…</string>
-    <string name="section_about">Studio AIGolden</string>
+    <string name="section_about">Studio Darkdub</string>
     <string name="section_engine">Suara &amp; Isyarat Siap</string>
     <string name="section_key">Otorisasi API</string>
     <string name="section_outputs">Rekaman &amp; Tampilan</string>
@@ -192,5 +190,5 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_3_body">Putar video saat diberi isyarat untuk mendengar sulih suara dan simpan otomatis.</string>
     <string name="welcome_step_3_title">3. Ketuk medali emas</string>
     <string name="welcome_subtitle">Sulih suara AI waktu nyata untuk video atau aplikasi apa saja di ponsel Anda.</string>
-    <string name="welcome_title">Selamat datang di AigoldenLiveDub</string>
+    <string name="welcome_title">Selamat datang di Darkdub</string>
 </resources>

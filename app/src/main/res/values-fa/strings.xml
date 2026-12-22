@@ -1,8 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="about_license">ساخت اختصاصی AIGolden · نسخهٔ ۱.۰ با نگهداری امن کلید روی دستگاه شما.</string>
-    <string name="about_role">استودیو AIGolden · ابزارهای هوشمند دوبله</string>
-    <string name="about_telegram">تلگرام</string>
-    <string name="about_youtube">یوتیوب</string>
+<resources><string name="about_license">ساخت اختصاصی Darkdub · نسخهٔ ۱.۰ با نگهداری امن کلید روی دستگاه شما.</string>
+    <string name="about_role">استودیو Darkdub · ابزارهای هوشمند دوبله</string>
     <string name="api_bad_key">کلید API نامعتبر است یا مجوز ندارد.</string>
     <string name="api_issue_simple">کلید مشکل دارد یا قابل اتصال نیست.</string>
     <string name="api_key">کلید دسترسی</string>
@@ -16,7 +14,7 @@
     <string name="api_region_blocked">موقعیت فعلی یا سرور VPN شما برای Gemini API مجاز نیست. لوکیشن VPN را عوض کنید.</string>
     <string name="api_test">بررسی سلامت کلید</string>
     <string name="api_testing">در حال بررسی…</string>
-    <string name="app_name">AigoldenLiveDub</string>
+    <string name="app_name">Darkdub</string>
     <string name="app_tagline">دوبلهٔ فوری و هوشمند برای هر ویدئو و صدایی</string>
     <string name="app_version">نسخهٔ ۱.۰</string>
     <string name="audio_source">ترکیب صدای ضبط‌شده</string>
@@ -71,7 +69,7 @@
     <string name="files_play">پخش</string>
     <string name="files_refresh">تازه‌سازی</string>
     <string name="files_share">اشتراک‌گذاری</string>
-    <string name="files_subtitle">فایل‌های صوتی در پوشهٔ Download/AIGolden</string>
+    <string name="files_subtitle">فایل‌های صوتی در پوشهٔ Download/Darkdub</string>
     <string name="fixed_voice_hint">مناسب ویدئوهای تک‌گوینده برای جلوگیری از تغییر جنسیت صدا؛ در حالت خاموش، صدا خودکار با گوینده تطبیق داده می‌شود.</string>
     <string name="fixed_voice_picker_label">انتخاب گویندهٔ ثابت</string>
     <string name="fixed_voice_single_speaker_note">بهترین کارایی برای ویدئوهای تک‌گوینده: کل ویدئو با همین صدای انتخابی دوبله می‌شود.</string>
@@ -82,7 +80,7 @@
     <string name="home_shortcut_hint">در برخی گوشی‌ها هنگام نصب مستقیم APK، آیکن فقط در لیست تمام برنامه‌ها قرار می‌گیرد؛ با این دکمه میانبر را روی صفحه اصلی بگذارید.</string>
     <string name="home_shortcut_requested">در پنجرهٔ گوشی گزینهٔ افزودن (Add) را تأیید کنید.</string>
     <string name="home_shortcut_title">افزودن آیکن به صفحهٔ اصلی</string>
-    <string name="home_shortcut_unsupported">آیکن AigoldenLiveDub را از لیست تمام برنامه‌ها کشیده و روی صفحه اصلی قرار دهید.</string>
+    <string name="home_shortcut_unsupported">آیکن Darkdub را از لیست تمام برنامه‌ها کشیده و روی صفحه اصلی قرار دهید.</string>
     <string name="in_progress">درحال انجام</string>
     <string name="indeterminate">برخی موارد علامت‌گذاری شده است</string>
     <string name="key_missing_prompt">پیش از شروع، کلید دسترسی را در تب تنظیمات وارد کنید.</string>
@@ -121,7 +119,7 @@
     <string name="notification_saved_title">فایل دوبله ذخیره شد</string>
     <string name="notification_saving">در حال ذخیرهٔ صدا…</string>
     <string name="notification_stop">توقف</string>
-    <string name="notification_title">AigoldenLiveDub فعال است</string>
+    <string name="notification_title">Darkdub فعال است</string>
     <string name="open_settings">تنظیمات</string>
     <string name="original_level">میزان صدای پس‌زمینه در فایل ذخیره</string>
     <string name="original_volume">صدای اصلی</string>
@@ -134,15 +132,15 @@
     <string name="ready_cue_toggle">اعلام صوتی زمان پخش</string>
     <string name="ready_cue_toggle_hint">به‌محض آماده شدن ارتباط صوتی، با زنگ و صدا زمان پخش ویدئو را خبر می‌دهد.</string>
     <string name="save_audio">ذخیرهٔ خودکار دوبله</string>
-    <string name="save_audio_hint">صدای دوبله را خودکار در پوشهٔ Download/AIGolden نگه می‌دارد.</string>
+    <string name="save_audio_hint">صدای دوبله را خودکار در پوشهٔ Download/Darkdub نگه می‌دارد.</string>
     <string name="save_key_device">نگهداری کلید در گوشی</string>
     <string name="save_key_device_hint">کلید را رمزنگاری‌شده نگه می‌دارد؛ با خاموش کردن فقط برای همین بار استفاده می‌شود.</string>
     <string name="save_mix_original_hint">در حالت عادی خاموش است (فقط صدای دوبله). با روشن کردن، صدای اصلی هم ترکیب و ذخیره می‌شود.</string>
     <string name="save_mix_original_toggle">افزودن صدای اصلی به فایل ذخیره</string>
-    <string name="saved_files">صداهای ذخیره‌شده در Download/AIGolden</string>
+    <string name="saved_files">صداهای ذخیره‌شده در Download/Darkdub</string>
     <string name="search_languages">جستجوی زبان…</string>
     <string name="search_voices">جستجوی نام یا سبک صدا…</string>
-    <string name="section_about">استودیو AIGolden</string>
+    <string name="section_about">استودیو Darkdub</string>
     <string name="section_engine">موتور صدا و اعلام شروع</string>
     <string name="section_key">مجوز و کلید دسترسی</string>
     <string name="section_outputs">ضبط خودکار و نمایشگر</string>
@@ -201,5 +199,6 @@
     <string name="welcome_step_3_body">با اعلام آماده شدن، ویدئو را پخش کنید تا دوبلهٔ زنده بشنوید و فایل صوتی ذخیره شود.</string>
     <string name="welcome_step_3_title">۳. مدال طلایی را لمس کنید</string>
     <string name="welcome_subtitle">دوبلهٔ زنده و هوشمند صدا برای هر ویدئو و برنامه‌ای روی گوشی شما.</string>
-    <string name="welcome_title">به AigoldenLiveDub خوش آمدید</string>
+    <string name="welcome_title">به Darkdub خوش آمدید</string>
+    <string name="api_offline_warn">در حال حاضر اینترنت وصل نیست و کلید بررسی نشد. می‌توانید ادامه دهید؛ هنگام شروع دوبله دوباره بررسی می‌شود.</string>
 </resources>

@@ -1,8 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="about_license">AigoldenLiveDub 1.0 · Crafted by AIGolden. On-device encrypted storage.</string>
+<resources><string name="about_license">Darkdub 1.0 · Crafted by Darkdub. On-device encrypted storage.</string>
     <string name="about_role">Creator Studio · AI Voice Dubbing</string>
-    <string name="about_telegram">Telegram</string>
-    <string name="about_youtube">YouTube</string>
     <string name="api_bad_key">API key is invalid or lacks permission.</string>
     <string name="api_issue_simple">Key has an issue or cannot connect.</string>
     <string name="api_key">Access Key</string>
@@ -16,7 +14,7 @@
     <string name="api_region_blocked">Your current location or VPN server is not supported by the Gemini API. Switch VPN region.</string>
     <string name="api_test">Verify Key</string>
     <string name="api_testing">Verifying…</string>
-    <string name="app_name">AigoldenLiveDub</string>
+    <string name="app_name">Darkdub</string>
     <string name="app_tagline">Instant AI voice dubbing for any video or audio</string>
     <string name="app_version">Version 1.0</string>
     <string name="audio_source">Recording Mix</string>
@@ -71,7 +69,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="files_play">Play</string>
     <string name="files_refresh">Refresh</string>
     <string name="files_share">Share</string>
-    <string name="files_subtitle">Audio recordings stored in Download/AIGolden</string>
+    <string name="files_subtitle">Audio recordings stored in Download/Darkdub</string>
     <string name="fixed_voice_hint">Recommended for single-speaker videos so voice gender stays locked. When off, voices match speakers automatically.</string>
     <string name="fixed_voice_picker_label">Select narrator voice</string>
     <string name="fixed_voice_single_speaker_note">Best for single-speaker videos: every line uses this chosen voice.</string>
@@ -82,7 +80,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="home_shortcut_hint">Some launchers keep APK installs only in All Apps. Tap to pin a shortcut directly to your Home screen.</string>
     <string name="home_shortcut_requested">Tap “Add” on the system prompt to pin the icon.</string>
     <string name="home_shortcut_title">Add Home screen icon</string>
-    <string name="home_shortcut_unsupported">Drag AigoldenLiveDub from your All Apps drawer to place it on your Home screen.</string>
+    <string name="home_shortcut_unsupported">Drag Darkdub from your All Apps drawer to place it on your Home screen.</string>
     <string name="in_progress">In progress</string>
     <string name="indeterminate">Partially checked</string>
     <string name="key_missing_prompt">Add your access key in Settings before starting.</string>
@@ -121,7 +119,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="notification_saved_title">Dub recording saved</string>
     <string name="notification_saving">Saving recording…</string>
     <string name="notification_stop">Stop</string>
-    <string name="notification_title">AigoldenLiveDub is active</string>
+    <string name="notification_title">Darkdub is active</string>
     <string name="open_settings">Settings</string>
     <string name="original_level">Background video level in mix</string>
     <string name="original_volume">Original Sound</string>
@@ -134,15 +132,15 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="ready_cue_toggle">Voice ready cue</string>
     <string name="ready_cue_toggle_hint">Chimes and lets you know the instant your voice connection is ready for playback.</string>
     <string name="save_audio">Auto-save dub</string>
-    <string name="save_audio_hint">Automatically keeps a dubbed audio recording inside Download/AIGolden.</string>
+    <string name="save_audio_hint">Automatically keeps a dubbed audio recording inside Download/Darkdub.</string>
     <string name="save_key_device">Keep key on device</string>
     <string name="save_key_device_hint">Stores your key encrypted locally; switch off for single-session use.</string>
     <string name="save_mix_original_hint">Off by default (dub voice only). Turn on to mix subtle original background audio into saved files.</string>
     <string name="save_mix_original_toggle">Include original audio</string>
-    <string name="saved_files">Recordings in Download/AIGolden</string>
+    <string name="saved_files">Recordings in Download/Darkdub</string>
     <string name="search_languages">Search language…</string>
     <string name="search_voices">Search voice or style…</string>
-    <string name="section_about">AIGolden Studio</string>
+    <string name="section_about">Darkdub Studio</string>
     <string name="section_engine">Voice &amp; Cue Setup</string>
     <string name="section_key">API Authorization</string>
     <string name="section_outputs">Recording &amp; Display</string>
@@ -199,7 +197,8 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_2_body">Supports 80+ languages with smart floating medallion controls.</string>
     <string name="welcome_step_2_title">2. Pick your target language</string>
     <string name="welcome_step_3_body">Press play when cued to hear live dubbed voice and auto-save audio recordings.</string>
-    <string name="welcome_step_3_title">3. Tap the golden medallion</string>
+    <string name="welcome_step_3_title">3. Tap the medallion button</string>
     <string name="welcome_subtitle">Real-time AI voice dubbing for any video or audio app on your phone.</string>
-    <string name="welcome_title">Welcome to AigoldenLiveDub</string>
-    </resources>
+    <string name="welcome_title">Welcome to Darkdub</string>
+        <string name="api_offline_warn">No internet connection right now — the key could not be verified. You can continue; it will be checked again when you start dubbing.</string>
+</resources>

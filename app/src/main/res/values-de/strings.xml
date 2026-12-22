@@ -1,8 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="about_license">AigoldenLiveDub 1.0 · Entwickelt von AIGolden. Verschlüsselt auf deinem Gerät.</string>
-    <string name="about_role">AIGolden Studio · KI-Sprachsynchronisation</string>
-    <string name="about_telegram">Telegram</string>
-    <string name="about_youtube">YouTube</string>
+<resources><string name="about_license">Darkdub 1.0 · Entwickelt von Darkdub. Verschlüsselt auf deinem Gerät.</string>
+    <string name="about_role">Darkdub Studio · KI-Sprachsynchronisation</string>
     <string name="api_issue_simple">Schlüssel hat ein Problem oder keine Verbindung.</string>
     <string name="api_key">Zugangsschlüssel</string>
     <string name="api_key_help">Erstelle einen kostenlosen Schlüssel im Google AI Studio. Lokal verschlüsselt gespeichert.</string>
@@ -10,7 +8,7 @@
     <string name="api_ok_simple">Schlüssel ist gültig und einsatzbereit.</string>
     <string name="api_test">Schlüssel prüfen</string>
     <string name="api_testing">Wird geprüft…</string>
-    <string name="app_name">AigoldenLiveDub</string>
+    <string name="app_name">Darkdub</string>
     <string name="app_tagline">Sofortige KI-Synchronisation für jedes Video und Audio</string>
     <string name="app_version">Version 1.0</string>
     <string name="audio_source">Aufnahme-Mix</string>
@@ -65,7 +63,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="files_play">Abspielen</string>
     <string name="files_refresh">Aktualisieren</string>
     <string name="files_share">Teilen</string>
-    <string name="files_subtitle">Audioaufnahmen in Download/AIGolden</string>
+    <string name="files_subtitle">Audioaufnahmen in Download/Darkdub</string>
     <string name="fixed_voice_hint">Empfohlen für Videos mit einem Sprecher, damit das Stimmgeschlecht stabil bleibt.</string>
     <string name="fixed_voice_picker_label">Erzählerstimme wählen</string>
     <string name="fixed_voice_single_speaker_note">Optimal für einen Sprecher: Jede Zeile nutzt diese ausgewählte Stimme.</string>
@@ -76,7 +74,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="home_shortcut_hint">Some launchers keep APK installs only in All Apps. Tap to pin a shortcut directly to your Home screen.</string>
     <string name="home_shortcut_requested">Tap “Add” on the system prompt to pin the icon.</string>
     <string name="home_shortcut_title">Add Home screen icon</string>
-    <string name="home_shortcut_unsupported">Drag AigoldenLiveDub from your All Apps drawer to place it on your Home screen.</string>
+    <string name="home_shortcut_unsupported">Drag Darkdub from your All Apps drawer to place it on your Home screen.</string>
     <string name="in_progress">In Bearbeitung</string>
     <string name="indeterminate">Teilweise aktiviert</string>
     <string name="key_missing_prompt">Bitte vor dem Start den Schlüssel in den Einstellungen eingeben.</string>
@@ -112,7 +110,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="notification_saved_title">Synchronisation gespeichert</string>
     <string name="notification_saving">Aufnahme wird gesichert…</string>
     <string name="notification_stop">Stopp</string>
-    <string name="notification_title">AigoldenLiveDub ist aktiv</string>
+    <string name="notification_title">Darkdub ist aktiv</string>
     <string name="open_settings">Einstellungen</string>
     <string name="original_level">Hintergrundpegel im Mix</string>
     <string name="original_volume">Originalton</string>
@@ -125,15 +123,15 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="ready_cue_toggle">Akustisches Bereit-Signal</string>
     <string name="ready_cue_toggle_hint">Meldet sich per Ton, sobald die Sprachverbindung zum Abspielen bereit ist.</string>
     <string name="save_audio">Synchronisation automatisch speichern</string>
-    <string name="save_audio_hint">Sichert synchronisierte Audioaufnahmen automatisch unter Download/AIGolden.</string>
+    <string name="save_audio_hint">Sichert synchronisierte Audioaufnahmen automatisch unter Download/Darkdub.</string>
     <string name="save_key_device">Schlüssel auf Gerät behalten</string>
     <string name="save_key_device_hint">Verschlüsselt den Schlüssel lokal; für Einmalnutzung ausschalten.</string>
     <string name="save_mix_original_hint">Standardmäßig aus (nur Synchronstimme). Einschalten für leisen Hintergrundton.</string>
     <string name="save_mix_original_toggle">Original-Videoton einmischen</string>
-    <string name="saved_files">Aufnahmen in Download/AIGolden</string>
+    <string name="saved_files">Aufnahmen in Download/Darkdub</string>
     <string name="search_languages">Sprache suchen…</string>
     <string name="search_voices">Stimme oder Stil suchen…</string>
-    <string name="section_about">AIGolden Studio</string>
+    <string name="section_about">Darkdub Studio</string>
     <string name="section_engine">Sprach-Engine &amp; Startsignal</string>
     <string name="section_key">API-Autorisierung</string>
     <string name="section_outputs">Aufnahme &amp; Ansicht</string>
@@ -192,5 +190,5 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_3_body">Beim Signal das Video abspielen, um Live-Synchro zu hören und Audio zu sichern.</string>
     <string name="welcome_step_3_title">3. Gold-Medaillon antippen</string>
     <string name="welcome_subtitle">KI-Echtzeit-Synchronisation für jedes Video und jede App auf deinem Smartphone.</string>
-    <string name="welcome_title">Willkommen bei AigoldenLiveDub</string>
+    <string name="welcome_title">Willkommen bei Darkdub</string>
 </resources>

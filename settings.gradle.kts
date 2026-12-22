@@ -18,5 +18,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "AigoldenLiveDub"
+rootProject.name = "Darkdub"
 include(":app")
