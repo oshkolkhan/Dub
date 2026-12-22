@@ -11,9 +11,9 @@ class VolumeKeyBridge(
     private val onVolumeChanged: (streamType: Int, volumeIndex: Int, maxVolume: Int) -> Unit
 ) {
     private val receiver = object : BroadcastReceiver() {
-        override fun onReceive(intent: Intent) {
-            val stream = intent.getIntExtra(AudioManager.EXTRA_VOLUME_STREAM_TYPE, -1)
-            val volume = intent.getIntExtra(AudioManager.EXTRA_VOLUME_INDEX, -1)
+        override fun onReceive(context: Context, intent: Intent) {
+            val stream = intent.getIntExtra("android.media.VOLUME_STREAM_TYPE", -1)
+            val volume = intent.getIntExtra("android.media.VOLUME_INDEX", -1)
             if (stream == AudioManager.STREAM_MUSIC && volume >= 0) {
                 val manager = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
                 val max = manager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
