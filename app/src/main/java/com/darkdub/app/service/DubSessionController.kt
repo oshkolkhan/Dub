@@ -196,7 +196,7 @@ class DubSessionController(
 
     fun currentSessionName(): String = sessionName
 
-    fun begin(resultCode: Int, data: Intent?) {
+    fun begin(resultCode: Int, data: Intent) {
         try {
             beginSession(resultCode, data)
         } catch (e: Exception) {
@@ -364,7 +364,7 @@ class DubSessionController(
         }
     }
 
-    private fun beginSession(resultCode: Int, data: Intent?) {
+    private fun beginSession(resultCode: Int, data: Intent) {
         if (!resetCountersForStart(DubMode.APP_AUDIO)) return
         val manager = context.getSystemService("media_projection") as MediaProjectionManager
         val obtained = try {

@@ -487,6 +487,7 @@ fun ModelPanelDialog(
 
 fun discoveryKindRes(kind: ModelDiscovery.Kind): Int = when (kind) {
     ModelDiscovery.Kind.OK -> R.string.api_ok_simple
+    ModelDiscovery.Kind.NO_KEY -> R.string.api_bad_key
     ModelDiscovery.Kind.BAD_KEY -> R.string.api_bad_key
     ModelDiscovery.Kind.QUOTA -> R.string.api_quota_hit
     ModelDiscovery.Kind.REGION_BLOCKED -> R.string.api_region_blocked

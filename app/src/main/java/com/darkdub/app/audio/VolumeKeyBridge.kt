@@ -5,9 +5,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.media.AudioManager
-import android.os.Build
 import android.os.Handler
 import android.os.SystemClock
+import androidx.core.content.ContextCompat
 
 /**
  * Listens for system volume changes on the music stream so physical
@@ -43,12 +43,13 @@ class VolumeKeyBridge(
         armedAt = SystemClock.elapsedRealtime()
         registered = try {
             val filter = IntentFilter(ACTION_VOLUME_CHANGED)
-            if (Build.VERSION.SDK_INT >= 33) {
-                appContext.registerReceiver(receiver, filter, handler)
-            } else {
-                @Suppress("DEPRECATION")
-                appContext.registerReceiver(receiver, filter)
-            }
+            ContextCompat.registerReceiver(
+                appContext,
+                receiver,
+                filter,
+                ContextCompat.RECEIVER_NOT_EXPORTED,
+                handler
+            )
             true
         } catch (e: Exception) {
             false

@@ -439,11 +439,11 @@ fun VoicePickerDialog(
     onPick: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val items = NarratorVoices.all.map { voice ->
+    val items = NarratorVoices.ALL.map { voice ->
         PickerItem(
-            key = voice.name,
-            label = voice.name,
-            sublabel = "${tr(voiceCategoryRes(voice.category))} · " +
+            key = voice.id,
+            label = voice.id,
+            sublabel = "${tr(voiceCategoryRes(voice.style))} · " +
                 tr(if (voice.gender == VoiceGender.MALE) R.string.voice_gender_male else R.string.voice_gender_female)
         )
     }
