@@ -7,6 +7,7 @@ import okhttp3.Response
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 import org.json.JSONObject
+import okio.ByteString
 import java.util.Locale
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -85,7 +86,7 @@ object ApiCheck {
                 }
             }
             override fun onMessage(webSocket: WebSocket, text: String) { handle(text, webSocket) }
-            override fun onMessage(webSocket: WebSocket, bytes: okhttp3.ByteString) { handle(bytes.utf8(), webSocket) }
+            override fun onMessage(webSocket: WebSocket, bytes: ByteString) { handle(bytes.utf8(), webSocket) }
             private fun handle(text: String, ws: WebSocket) {
                 if (outcome.get() != null) return
                 val root = try { JSONObject(text) } catch (e: Exception) { return }
