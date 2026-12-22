@@ -49,7 +49,7 @@ object SavedFiles {
             val idIdx = it.getColumnIndexOrThrow(MediaStore.Downloads._ID)
             val nameIdx = it.getColumnIndexOrThrow(MediaStore.Downloads.DISPLAY_NAME)
             val pathIdx = it.getColumnIndexOrThrow(MediaStore.Downloads.RELATIVE_PATH)
-            val sizeIdx = it.getColumnIndexOrThrow(MediaStore.Downloads._SIZE)
+            val sizeIdx = it.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE)
             val modifiedIdx = it.getColumnIndexOrThrow(MediaStore.Downloads.DATE_MODIFIED)
             val mimeIdx = it.getColumnIndexOrThrow(MediaStore.Downloads.MIME_TYPE)
             while (it.moveToNext()) {

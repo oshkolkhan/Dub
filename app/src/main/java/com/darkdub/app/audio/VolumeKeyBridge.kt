@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.media.AudioManager
+import android.os.Build
 import android.os.Handler
 import android.os.SystemClock
 
@@ -25,12 +26,12 @@ class VolumeKeyBridge(
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent == null) return
-            if (intent.action != AudioManager.ACTION_VOLUME_CHANGED) return
-            val stream = intent.getIntExtra(AudioManager.EXTRA_VOLUME_STREAM_TYPE, -1)
+            if (intent.action != ACTION_VOLUME_CHANGED) return
+            val stream = intent.getIntExtra(EXTRA_VOLUME_STREAM_TYPE, -1)
             if (stream != AudioManager.STREAM_MUSIC) return
             if (SystemClock.elapsedRealtime() - armedAt < 400) return
-            val value = intent.getIntExtra(AudioManager.EXTRA_VOLUME_STREAM_VALUE, -1)
-            val prev = intent.getIntExtra(AudioManager.EXTRA_PREV_VOLUME_STREAM_VALUE, -1)
+            val value = intent.getIntExtra(EXTRA_VOLUME_STREAM_VALUE, -1)
+            val prev = intent.getIntExtra(EXTRA_PREV_VOLUME_STREAM_VALUE, -1)
             if (value >= 0) {
                 onMusicChanged(prev, value)
             }
@@ -41,12 +42,13 @@ class VolumeKeyBridge(
         if (registered) return
         armedAt = SystemClock.elapsedRealtime()
         registered = try {
-            @Suppress("DEPRECATION")
-            appContext.registerReceiver(
-                receiver,
-                IntentFilter(AudioManager.ACTION_VOLUME_CHANGED),
-                handler
-            )
+            val filter = IntentFilter(ACTION_VOLUME_CHANGED)
+            if (Build.VERSION.SDK_INT >= 33) {
+                appContext.registerReceiver(receiver, filter, handler)
+            } else {
+                @Suppress("DEPRECATION")
+                appContext.registerReceiver(receiver, filter)
+            }
             true
         } catch (e: Exception) {
             false
@@ -63,6 +65,11 @@ class VolumeKeyBridge(
     }
 
     companion object {
+        private const val ACTION_VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
+        private const val EXTRA_VOLUME_STREAM_TYPE = "android.media.EXTRA_VOLUME_STREAM_TYPE"
+        private const val EXTRA_VOLUME_STREAM_VALUE = "android.media.EXTRA_VOLUME_STREAM_VALUE"
+        private const val EXTRA_PREV_VOLUME_STREAM_VALUE = "android.media.EXTRA_PREV_VOLUME_STREAM_VALUE"
+
         fun isKeyPress(prev: Int, newValue: Int, expected: Int): Boolean {
             if (newValue < 0 || newValue == expected) return false
             val base = if (prev < 0) expected else prev

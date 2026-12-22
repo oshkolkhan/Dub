@@ -87,7 +87,7 @@ class MicCapture {
                 val shorts = ShortArray(frames)
                 val floats = FloatArray(frames)
                 thread = Thread({
-                    Process.setThreadPriority(PROCESS_PRIORITY_URGENT_AUDIO)
+                    Process.setThreadPriority(-19)
                     var retries = 0
                     while (running) {
                         val read = try {

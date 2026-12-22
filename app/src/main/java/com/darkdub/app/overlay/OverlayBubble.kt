@@ -83,7 +83,7 @@ class OverlayBubble(
     private fun screenHeight(): Int {
         if (Build.VERSION.SDK_INT >= 30) {
             try {
-                return windowManager.maximumWindowBounds.height()
+                return windowManager.currentWindowMetrics.bounds.height()
             } catch (e: Exception) {
             }
         }

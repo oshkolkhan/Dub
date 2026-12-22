@@ -32,7 +32,7 @@ class AacRecorder(
 
     init {
         val format = MediaFormat.createAudioFormat("audio/mp4a-latm", sampleRate, 1).apply {
-            setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.EncoderCapabilities.AACLC)
+            setInteger(MediaFormat.KEY_AAC_PROFILE, 2)
             setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
             setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 32768)
         }
