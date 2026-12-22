@@ -35,7 +35,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="call_notification_hang_up_action">Raccrocher</string>
     <string name="call_notification_incoming_text">Appel entrant</string>
     <string name="call_notification_ongoing_text">Appel en cours</string>
-    <string name="call_notification_screening_text">"Filtrage d'un appel entrant"</string>
+    <string name="call_notification_screening_text">"Filtrage d\'un appel entrant"</string>
     <string name="clear_key">Effacer la clé</string>
     <string name="close_action">Fermer</string>
     <string name="close_drawer">Fermer le menu de navigation</string>
@@ -164,7 +164,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="tokens_sessions">Sessions</string>
     <string name="tokens_today">Total du jour</string>
     <string name="tooltip_description">Info-bulle</string>
-    <string name="tooltip_label">"Afficher l'info-bulle"</string>
+    <string name="tooltip_label">"Afficher l\'info-bulle"</string>
     <string name="ui_language">Langue de l’app</string>
     <string name="unmute_dub">Muet</string>
     <string name="unmute_original">Muet</string>

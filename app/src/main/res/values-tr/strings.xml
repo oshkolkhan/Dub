@@ -5,7 +5,7 @@
     <string name="about_youtube">YouTube</string>
     <string name="api_issue_simple">Anahtarda sorun var veya bağlanılamıyor.</string>
     <string name="api_key">Erişim Anahtarı</string>
-    <string name="api_key_help">"Google AI Studio'dan ücretsiz bir anahtar oluşturun; telefonunuzda şifreli saklanır."</string>
+    <string name="api_key_help">"Google AI Studio\'dan ücretsiz bir anahtar oluşturun; telefonunuzda şifreli saklanır."</string>
     <string name="api_key_hint">AIza…</string>
     <string name="api_ok_simple">Anahtar sağlıklı ve kullanıma hazır.</string>
     <string name="api_test">Anahtarı Doğrula</string>

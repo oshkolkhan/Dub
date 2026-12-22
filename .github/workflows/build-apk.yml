@@ -40,7 +40,21 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build debug and release APKs
-        run: ./gradlew assembleDebug assembleRelease --stacktrace --no-daemon
+        run: |
+          set +e
+          ./gradlew assembleDebug assembleRelease --stacktrace --no-daemon > build.log 2>&1
+          CODE=$?
+          grep -E "^e: |error:|FAILED|What went wrong|AAPT|Android resource linking failed" build.log | head -80 | while IFS= read -r line; do echo "::error::$line"; done
+          tail -n 150 build.log
+          exit $CODE
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
