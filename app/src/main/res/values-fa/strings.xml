@@ -201,4 +201,5 @@
     <string name="welcome_subtitle">دوبلهٔ زنده و هوشمند صدا برای هر ویدئو و برنامه‌ای روی گوشی شما.</string>
     <string name="welcome_title">به Darkdub خوش آمدید</string>
     <string name="api_offline_warn">در حال حاضر اینترنت وصل نیست و کلید بررسی نشد. می‌توانید ادامه دهید؛ هنگام شروع دوبله دوباره بررسی می‌شود.</string>
+    <string name="err_capture">شروع ضبط صدای صفحه ممکن نشد. مجوز ضبط را دوباره بدهید و تلاش کنید.</string>
 </resources>

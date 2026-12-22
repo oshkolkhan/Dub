@@ -12,20 +12,19 @@ import com.darkdub.app.core.Settings as AppSettings
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-class OverlayBubble(private val context: Context) {
-    companion object {
-        const val ACTION_DISMISS_BUBBLE = "com.darkdub.app.DISMISS_BUBBLE"
-        const val ACTION_QUICK_START = "com.darkdub.app.QUICK_START"
-        const val ACTION_TOGGLE = "com.darkdub.app.BUBBLE_TOGGLE"
-    }
+class OverlayBubble(
+    private val context: Context,
+    private val onTapAction: () -> Unit,
+    private val onDismissAction: () -> Unit
+) {
 
     private val windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     private var bubbleView: BubbleView? = null
     private var params: WindowManager.LayoutParams? = null
     private var settings: AppSettings = AppSettings()
-    var onTap: (() -> Unit)? = null
+    private var showing = false
 
-    val isShowing: Boolean get() = bubbleView?.isAttachedToWindow == true
+    val isShowing: Boolean get() = showing && bubbleView != null
 
     fun canShow(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context)
 
@@ -42,7 +41,7 @@ class OverlayBubble(private val context: Context) {
     }
 
     fun show() {
-        if (!canShow() || isShowing) return
+        if (!canShow() || showing) return
         val view = BubbleView(context.applicationContext)
         val scale = settings.bubbleScale.coerceIn(0.6f, 1.6f)
         val size = (72 * context.resources.displayMetrics.density * scale).roundToInt()
@@ -64,13 +63,16 @@ class OverlayBubble(private val context: Context) {
         params = layoutParams
         try {
             windowManager.addView(view, layoutParams)
+            showing = true
         } catch (e: Exception) {
+            showing = false
             bubbleView = null
             params = null
         }
     }
 
     fun hide() {
+        showing = false
         val view = bubbleView ?: return
         try { windowManager.removeView(view) } catch (e: Exception) { }
         bubbleView = null
@@ -129,8 +131,11 @@ class OverlayBubble(private val context: Context) {
                 MotionEvent.ACTION_UP -> {
                     val moved = abs(event.rawX - touchX) + abs(event.rawY - touchY)
                     val duration = System.currentTimeMillis() - downAt
-                    if (moved < 24f && duration < 400L) {
-                        onTap?.invoke()
+                    if (moved < 24f && duration >= 650L) {
+                        // Long-press dismisses the bubble.
+                        onDismissAction.invoke()
+                    } else if (moved < 24f && duration < 400L) {
+                        onTapAction.invoke()
                     } else if (settings.bubbleSnap) {
                         val screenWidth = context.resources.displayMetrics.widthPixels
                         layoutParams.x = if (layoutParams.x + layoutParams.width / 2 < screenWidth / 2) {
@@ -148,7 +153,3 @@ class OverlayBubble(private val context: Context) {
     }
 }
 
-object BubbleArm {
-    fun canDrawOverlay(context: Context): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context)
-}

@@ -61,6 +61,7 @@ class DubSessionController(private val context: Context) {
     private var duck: DuckController? = null
     private var micCapture: MicCapture? = null
     private var playbackCapture: PlaybackCapture? = null
+    private var activeProjection: MediaProjection? = null
     private var watcher: MediaTitleWatcher? = null
     private var routeCallback: AudioDeviceCallback? = null
     private var volumeBridge: VolumeKeyBridge? = null
@@ -83,6 +84,11 @@ class DubSessionController(private val context: Context) {
 
     fun start(mode: DubMode, projection: MediaProjection?, settings: Settings): Boolean {
         if (active) return false
+        if (mode == DubMode.SCREEN && projection == null) {
+            publish { it.copy(phase = Phase.IDLE, errorRes = R.string.err_capture, errorMessage = null) }
+            mainHandler.post { onFinished?.invoke(FinishedSession()) }
+            return false
+        }
         settingsAtStart = settings
         sessionMode = mode
         active = true
@@ -303,6 +309,7 @@ class DubSessionController(private val context: Context) {
                 )
             } else {
                 val proj = projection ?: throw IllegalStateException("Screen capture consent missing")
+                activeProjection = proj
                 val capture = PlaybackCapture(proj)
                 playbackCapture = capture
                 capture.start(
@@ -318,7 +325,7 @@ class DubSessionController(private val context: Context) {
             }
         } catch (e: Exception) {
             mainHandler.post {
-                publish { it.copy(errorRes = if (mode == DubMode.MICROPHONE) R.string.err_mic else R.string.err_start, errorMessage = e.message) }
+                publish { it.copy(errorRes = if (mode == DubMode.MICROPHONE) R.string.err_mic else R.string.err_capture, errorMessage = e.message) }
             }
             stop(save = false)
             return false
@@ -371,10 +378,16 @@ class DubSessionController(private val context: Context) {
     }
 
     fun stop(save: Boolean = true) {
-        if (!active) return
-        Thread {
-            stopInternal(save)
-        }.apply { isDaemon = true; name = "DubStop"; start() }
+        stopInternal(save)
+    }
+
+    fun failWith(errorRes: Int) {
+        publish { it.copy(errorRes = errorRes, phase = Phase.IDLE, speaking = false) }
+        if (active) {
+            stop(save = false)
+        } else {
+            mainHandler.post { onFinished?.invoke(FinishedSession()) }
+        }
     }
 
     private fun stopInternal(save: Boolean) {
@@ -388,6 +401,8 @@ class DubSessionController(private val context: Context) {
         try { playbackCapture?.stop() } catch (e: Exception) { }
         micCapture = null
         playbackCapture = null
+        try { activeProjection?.stop() } catch (e: Exception) { }
+        activeProjection = null
 
         try { client?.sendAudioStreamEnd() } catch (e: Exception) { }
         // Give the final dubbed audio a short window to arrive and play.

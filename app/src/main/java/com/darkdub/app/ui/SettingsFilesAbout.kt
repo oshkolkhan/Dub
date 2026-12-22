@@ -68,6 +68,7 @@ import com.darkdub.app.core.Settings
 import com.darkdub.app.core.UsageSnapshot
 import com.darkdub.app.core.UsageStore
 import com.darkdub.app.overlay.BubbleArm
+import com.darkdub.app.service.DubService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -415,6 +416,13 @@ fun SettingsTab(
                         showBubbleGuide = true
                     } else {
                         updateSettings { it.copy(showBubble = checked) }
+                        if (checked) {
+                            BubbleArm.arm(context)
+                            DubService.showBubble(context)
+                        } else {
+                            BubbleArm.disarm(context)
+                            DubService.syncSettings(context)
+                        }
                     }
                 }
                 if (settings.showBubble && !BubbleArm.canDrawOverlay(context)) {
@@ -434,6 +442,7 @@ fun SettingsTab(
                     ) { v -> updateSettings { it.copy(bubbleScale = v) } }
                     SwitchRow(label = tr(R.string.bubble), checked = settings.keepBubble) { checked ->
                         updateSettings { it.copy(keepBubble = checked) }
+                        DubService.syncSettings(context)
                     }
                 }
             }

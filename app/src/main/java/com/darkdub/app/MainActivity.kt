@@ -66,7 +66,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (intent?.action == ACTION_QUICK_START) {
+        if (intent?.action == ACTION_QUICK_START || intent?.getBooleanExtra(ACTION_QUICK_START, false) == true) {
             shortcutPending = true
         }
         setContent {
@@ -77,7 +77,10 @@ class MainActivity : AppCompatActivity() {
                 AppRoot(
                     settings = settings,
                     sessionState = sessionState,
-                    updateSettings = { transform -> store.update(transform) },
+                    updateSettings = { transform ->
+                        store.update(transform)
+                        DubService.syncSettings(this@MainActivity)
+                    },
                     actions = AppActions(
                         onStart = { mode -> requestStart(mode) },
                         onStop = { DubService.stop(this@MainActivity) },
@@ -98,7 +101,7 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.action == ACTION_QUICK_START) {
+        if (intent.action == ACTION_QUICK_START || intent.getBooleanExtra(ACTION_QUICK_START, false)) {
             shortcutPending = true
         }
     }
