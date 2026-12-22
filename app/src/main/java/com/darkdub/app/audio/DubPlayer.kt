@@ -166,7 +166,7 @@ class DubPlayer(
         val attributes = AudioAttributes.Builder()
             .setUsage(if (!personal) speakerUsage else headsetUsage)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-            .setAllowedCapturePolicy(AudioAttributes.ALLOW_CAPTURE_POLICY_ALL)
+            .setAllowedCapturePolicy(3)
             .build()
         val format = AudioFormat.Builder()
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)

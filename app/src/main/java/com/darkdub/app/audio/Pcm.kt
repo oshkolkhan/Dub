@@ -64,7 +64,7 @@ object Pcm {
             if (v.isInfinite() || v.isNaN()) {
                 dst[i] = 0
             } else {
-                val scaled = kotlin.math.round(v * 32767f)
+                val scaled = (v * 32767f).roundToInt()
                 dst[i] = scaled.coerceIn(-32768, 32767).toShort()
             }
         }

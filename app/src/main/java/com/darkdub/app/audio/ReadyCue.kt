@@ -84,7 +84,7 @@ class ReadyCue(context: Context) {
                 if (!isMic) AudioAttributes.CONTENT_TYPE_SONIFICATION
                 else AudioAttributes.CONTENT_TYPE_SPEECH
             )
-            .setAllowedCapturePolicy(AudioAttributes.ALLOW_CAPTURE_POLICY_ALL)
+            .setAllowedCapturePolicy(3)
             .build()
 
     private fun playStudioChime() {
