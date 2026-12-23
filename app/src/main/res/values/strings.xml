@@ -20,7 +20,7 @@
     <string name="audio_source">Recording Mix</string>
     <string name="audio_source_dub">Isolated dub voice</string>
     <string name="audio_source_mix">Dub + ambient original</string>
-    <string name="bubble">Floating medallion overlay</string>
+    <string name="bubble">Floating button</string>
     <string name="bubble_guide_body">"The floating button requires Android’s “Display over other apps” permission.
 
 If you installed this APK outside Google Play and Android 13–15 shows “Disabled” or “App was denied access”:
@@ -30,8 +30,8 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="bubble_guide_open_app_info">App Info (⋮ Menu)</string>
     <string name="bubble_guide_open_overlay">Permission Settings</string>
     <string name="bubble_guide_skip">Not now</string>
-    <string name="bubble_guide_title">Enable floating gold button</string>
-    <string name="bubble_hint">Start or stop sessions from over any video app using a compact gold button.</string>
+    <string name="bubble_guide_title">Enable floating button</string>
+    <string name="bubble_hint">Start or stop sessions from over any video app using a compact button.</string>
     <string name="bubble_perm_missing_hint">Permission needed — tap to view quick setup guide</string>
     <string name="call_notification_answer_action">Answer</string>
     <string name="call_notification_answer_video_action">Video</string>
@@ -202,4 +202,9 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_title">Welcome to Darkdub</string>
         <string name="api_offline_warn">No internet connection right now — the key could not be verified. You can continue; it will be checked again when you start dubbing.</string>
     <string name="err_capture">Could not start screen capture. Grant the capture permission again and retry.</string>
+    <string name="bubble_size">Button size</string>
+    <string name="bubble_opacity">Button opacity</string>
+    <string name="add_key">Add another key</string>
+    <string name="remove_key">Remove this key</string>
+    <string name="keys_switch_hint">When one key runs out of quota, the next is used automatically. Quota is per Google project, so take each key from a different project.</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.darkdub.app.ui
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.runtime.rememberUpdatedState
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -258,48 +260,46 @@ fun VerticalAudioFader(
     value: Float,
     onValueChange: (Float) -> Unit
 ) {
+    val level = value.coerceIn(0f, 1f)
+    val change by rememberUpdatedState(onValueChange)
+    val height = 160.dp
+    val thumb = 18.dp
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        // Wide touch area around a thin track. Keys stay constant so a drag is not cancelled mid-way.
         Box(
             modifier = Modifier
-                .width(52.dp)
-                .height(170.dp)
-                .clip(RoundedCornerShape(26.dp))
-                .background(DP.CardHigh)
-                .border(1.dp, DP.BorderSoft, RoundedCornerShape(26.dp))
-                .pointerInput(value) {
+                .width(48.dp)
+                .height(height)
+                .pointerInput(Unit) {
+                    val inset = thumb.toPx() / 2f
                     detectTapGestures { offset ->
-                        val fraction = 1f - (offset.y / size.height.toFloat().coerceAtLeast(1f))
-                        onValueChange(fraction.coerceIn(0f, 1f))
+                        change((1f - (offset.y - inset) / (size.height - 2f * inset)).coerceIn(0f, 1f))
                     }
                 }
-                .pointerInput(value) {
-                    detectDragGestures { change, _ ->
-                        change.consume()
-                        val fraction = 1f - (change.position.y / size.height.toFloat().coerceAtLeast(1f))
-                        onValueChange(fraction.coerceIn(0f, 1f))
+                .pointerInput(Unit) {
+                    val inset = thumb.toPx() / 2f
+                    detectDragGestures { event, _ ->
+                        event.consume()
+                        change((1f - (event.position.y - inset) / (size.height - 2f * inset)).coerceIn(0f, 1f))
                     }
                 },
             contentAlignment = Alignment.BottomCenter
         ) {
-            val fillFraction = value.coerceIn(0f, 1f)
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(170.dp)
-                    .clip(RoundedCornerShape(26.dp))
+                    .padding(vertical = thumb / 2)
+                    .width(4.dp)
+                    .fillMaxHeight()
+                    .clip(CircleShape)
+                    .background(DP.BorderSoft),
+                contentAlignment = Alignment.BottomCenter
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height((170 * fillFraction).dp)
-                        .background(DP.BrandGradient)
-                        .align(Alignment.BottomCenter)
-                )
+                Box(Modifier.fillMaxWidth().fillMaxHeight(level).background(DP.BrandGradient))
             }
             Box(
                 modifier = Modifier
-                    .padding(bottom = (158 * fillFraction).dp)
-                    .size(26.dp)
+                    .padding(bottom = (height - thumb) * level)
+                    .size(thumb)
                     .clip(CircleShape)
                     .background(DP.Accent)
                     .border(2.dp, DP.OnBrand, CircleShape)

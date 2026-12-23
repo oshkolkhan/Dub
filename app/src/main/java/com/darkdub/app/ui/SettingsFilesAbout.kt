@@ -1,5 +1,6 @@
 package com.darkdub.app.ui
 
+import kotlin.math.roundToInt
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -42,6 +43,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.key
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -260,14 +262,13 @@ fun SettingsTab(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var keyText by remember(settings.apiKey) { mutableStateOf(settings.apiKey) }
+    var keys by remember { mutableStateOf(settings.apiKey.split('\n')) }
     var showKey by remember { mutableStateOf(false) }
     var showVoicePicker by remember { mutableStateOf(false) }
     var showLanguagePicker by remember { mutableStateOf(false) }
     var showUiPicker by remember { mutableStateOf(false) }
     var showBubbleGuide by remember { mutableStateOf(false) }
     var snapshot by remember { mutableStateOf(UsageSnapshot()) }
-    var limitText by remember(settings.dailyTokenLimit) { mutableStateOf(if (settings.dailyTokenLimit > 0) settings.dailyTokenLimit.toString() else "") }
     var shortcutResultRes by remember { mutableStateOf<Int?>(null) }
     val isTranslateModel = LiveModels.isTranslate(settings.translateModel)
 
@@ -282,48 +283,60 @@ fun SettingsTab(
         item { Spacer(Modifier.height(6.dp)) }
         item {
             SectionCard(title = tr(R.string.section_key)) {
-                OutlinedTextField(
-                    value = keyText,
-                    onValueChange = { value ->
-                        keyText = value
-                        updateSettings { it.copy(apiKey = value.trim()) }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    label = { Text(tr(R.string.api_key), color = DP.TextMuted) },
-                    placeholder = { Text(tr(R.string.api_key_hint), color = DP.TextMuted) },
-                    visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
-                    trailingIcon = {
-                        IconButton(onClick = { showKey = !showKey }) {
-                            Icon(
-                                if (showKey) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-                                contentDescription = null,
-                                tint = DP.TextMuted
-                            )
-                        }
-                    },
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = DP.Brand,
-                        unfocusedBorderColor = DP.BorderSoft,
-                        focusedTextColor = DP.Text,
-                        unfocusedTextColor = DP.Text,
-                        cursorColor = DP.Brand
+                fun save(next: List<String>) {
+                    keys = next
+                    val joined = next.map { it.trim() }.filter { it.isNotEmpty() }.joinToString("\n")
+                    updateSettings { it.copy(apiKey = joined) }
+                }
+                keys.forEachIndexed { index, value ->
+                    OutlinedTextField(
+                        value = value,
+                        onValueChange = { typed -> save(keys.toMutableList().also { it[index] = typed }) },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        label = { Text("${tr(R.string.api_key)} ${index + 1}", color = DP.TextMuted) },
+                        placeholder = { Text(tr(R.string.api_key_hint), color = DP.TextMuted) },
+                        visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
+                        trailingIcon = {
+                            IconButton(onClick = { showKey = !showKey }) {
+                                Icon(
+                                    if (showKey) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                                    contentDescription = null,
+                                    tint = DP.TextMuted
+                                )
+                            }
+                        },
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = DP.Brand,
+                            unfocusedBorderColor = DP.BorderSoft,
+                            focusedTextColor = DP.Text,
+                            unfocusedTextColor = DP.Text,
+                            cursorColor = DP.Brand
+                        )
                     )
-                )
+                    if (value.isNotBlank()) {
+                        key(index) { ApiVerifyRow(settings, apiKeyOverride = value.trim()) }
+                    }
+                    if (keys.size > 1) {
+                        TextButton(onClick = { save(keys.filterIndexed { i, _ -> i != index }) }) {
+                            Text(tr(R.string.remove_key), color = DP.DangerSoft)
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                }
+                OutlinedButton(onClick = { keys = keys + "" }) {
+                    Text(tr(R.string.add_key), color = DP.Brand)
+                }
                 Spacer(Modifier.height(6.dp))
+                Text(tr(R.string.keys_switch_hint), color = DP.TextMuted, style = MaterialTheme.typography.bodySmall)
                 Text(tr(R.string.api_key_help), color = DP.TextMuted, style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(10.dp))
-                ApiVerifyRow(settings, apiKeyOverride = keyText.trim())
                 Spacer(Modifier.height(8.dp))
                 Row {
                     OutlinedButton(onClick = { openUrl(context, API_KEY_URL) }) {
                         Text(tr(R.string.get_free_key), color = DP.Brand)
                     }
                     Spacer(Modifier.width(10.dp))
-                    TextButton(onClick = {
-                        keyText = ""
-                        updateSettings { it.copy(apiKey = "") }
-                    }) {
+                    TextButton(onClick = { save(listOf("")) }) {
                         Text(tr(R.string.clear_key), color = DP.DangerSoft)
                     }
                 }
@@ -393,16 +406,6 @@ fun SettingsTab(
                     Spacer(Modifier.height(4.dp))
                     Text(tr(R.string.save_mix_original_hint), color = DP.TextMuted, style = MaterialTheme.typography.bodySmall)
                 }
-                SwitchRow(
-                    label = tr(R.string.files_subtitle),
-                    checked = settings.saveSubtitle
-                ) { checked -> updateSettings { it.copy(saveSubtitle = checked) } }
-                if (settings.saveSubtitle) {
-                    SegmentedOptions(
-                        options = listOf("srt" to "SRT", "vtt" to "VTT"),
-                        selectedValue = settings.subtitleFormat
-                    ) { value -> updateSettings { it.copy(subtitleFormat = value) } }
-                }
             }
         }
         item {
@@ -435,15 +438,17 @@ fun SettingsTab(
                 }
                 if (settings.showBubble) {
                     SliderRow(
-                        label = tr(R.string.bubble),
+                        label = tr(R.string.bubble_size),
                         value = settings.bubbleScale,
-                        valueText = "${(settings.bubbleScale * 100).toInt()}%",
-                        range = 0.6f..1.6f
+                        valueText = "${(settings.bubbleScale * 100).roundToInt()}%",
+                        range = 0.7f..1.6f
                     ) { v -> updateSettings { it.copy(bubbleScale = v) } }
-                    SwitchRow(label = tr(R.string.bubble), checked = settings.keepBubble) { checked ->
-                        updateSettings { it.copy(keepBubble = checked) }
-                        DubService.syncSettings(context)
-                    }
+                    SliderRow(
+                        label = tr(R.string.bubble_opacity),
+                        value = settings.bubbleOpacity,
+                        valueText = "${(settings.bubbleOpacity * 100).roundToInt()}%",
+                        range = 0.2f..1f
+                    ) { v -> updateSettings { it.copy(bubbleOpacity = v) } }
                 }
             }
         }
@@ -463,15 +468,6 @@ fun SettingsTab(
                 Spacer(Modifier.height(10.dp))
                 Row(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(tr(R.string.tokens_remaining), color = DP.TextMuted, style = MaterialTheme.typography.labelMedium)
-                        val remaining = if (settings.dailyTokenLimit > 0) {
-                            maxOf(0L, settings.dailyTokenLimit.toLong() - today.total)
-                        } else {
-                            null
-                        }
-                        Text(remaining?.toString() ?: "—", color = DP.Text, style = MaterialTheme.typography.titleMedium)
-                    }
-                    Column(modifier = Modifier.weight(1f)) {
                         Text(tr(R.string.tokens_reset_in), color = DP.TextMuted, style = MaterialTheme.typography.labelMedium)
                         Text(formatElapsed(maxOf(0L, snapshot.resetAtMs - System.currentTimeMillis())), color = DP.Text, style = MaterialTheme.typography.titleMedium)
                     }
@@ -481,31 +477,6 @@ fun SettingsTab(
                     Text(tr(R.string.tokens_quota_hit), color = DP.DangerSoft, style = MaterialTheme.typography.bodyMedium)
                 }
                 Spacer(Modifier.height(12.dp))
-                SwitchRow(
-                    label = tr(R.string.tokens_limit),
-                    hint = tr(R.string.tokens_limit_hint),
-                    checked = settings.tokenMonitor
-                ) { checked -> updateSettings { it.copy(tokenMonitor = checked) } }
-                OutlinedTextField(
-                    value = limitText,
-                    onValueChange = { value ->
-                        val digits = value.filter { it.isDigit() }.take(9)
-                        limitText = digits
-                        val parsed = digits.toIntOrNull() ?: 0
-                        updateSettings { it.copy(dailyTokenLimit = parsed) }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    label = { Text(tr(R.string.tokens_limit), color = DP.TextMuted) },
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = DP.Brand,
-                        unfocusedBorderColor = DP.BorderSoft,
-                        focusedTextColor = DP.Text,
-                        unfocusedTextColor = DP.Text,
-                        cursorColor = DP.Brand
-                    )
-                )
                 Spacer(Modifier.height(10.dp))
                 Text(tr(R.string.tokens_history), color = DP.TextSecondary, style = MaterialTheme.typography.titleSmall)
                 snapshot.history.take(5).forEach { day ->

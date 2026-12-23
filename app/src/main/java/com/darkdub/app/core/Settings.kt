@@ -35,6 +35,12 @@ data class Settings(
     val bubbleSnap: Boolean = true,
     val bubbleSmart: Boolean = true,
     val bubbleScale: Float = 1f,
+    val bubbleOpacity: Float = 1f,
     val tokenMonitor: Boolean = false,
     val dailyTokenLimit: Int = 0
-)
+) {
+    /** One key per line in [apiKey]. */
+    val apiKeys: List<String>
+        get() = apiKey.split('\n', ',', ' ').map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+    val primaryKey: String get() = apiKeys.firstOrNull().orEmpty()
+}

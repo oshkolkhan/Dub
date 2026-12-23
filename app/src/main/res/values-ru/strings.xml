@@ -14,7 +14,7 @@
     <string name="audio_source">Состав записи</string>
     <string name="audio_source_dub">Только голос дубляжа</string>
     <string name="audio_source_mix">Дубляж + тихий оригинал</string>
-    <string name="bubble">Плавающий золотой медальон</string>
+    <string name="bubble">Плавающая кнопка</string>
     <string name="bubble_guide_body">"The floating button requires Android’s “Display over other apps” permission.
 
 If you installed this APK outside Google Play and Android 13–15 shows “Disabled” or “App was denied access”:
@@ -24,7 +24,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="bubble_guide_open_app_info">App Info (⋮ Menu)</string>
     <string name="bubble_guide_open_overlay">Permission Settings</string>
     <string name="bubble_guide_skip">Not now</string>
-    <string name="bubble_guide_title">Enable floating gold button</string>
+    <string name="bubble_guide_title">Enable floating button</string>
     <string name="bubble_hint">Запускайте и останавливайте дубляж поверх любого видеоплеера.</string>
     <string name="bubble_perm_missing_hint">Permission needed — tap to view quick setup guide</string>
     <string name="call_notification_answer_action">Ответить</string>
@@ -191,4 +191,9 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_3_title">3. Нажмите золотой медальон</string>
     <string name="welcome_subtitle">Живой ИИ-дубляж голоса для любых видео и приложений на телефоне.</string>
     <string name="welcome_title">Добро пожаловать в Darkdub</string>
+    <string name="bubble_size">Размер кнопки</string>
+    <string name="bubble_opacity">Непрозрачность кнопки</string>
+    <string name="add_key">Add another key</string>
+    <string name="remove_key">Remove this key</string>
+    <string name="keys_switch_hint">When one key runs out of quota, the next is used automatically. Quota is per Google project, so take each key from a different project.</string>
 </resources>

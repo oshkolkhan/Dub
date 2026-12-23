@@ -149,8 +149,8 @@ class MainActivity : AppCompatActivity() {
         }
         LaunchedEffect(Unit) {
             delay(MODEL_CHECK_DELAY_MS)
-            if (models.isStale(settings.apiKey)) {
-                models.refresh(settings.apiKey)
+            if (models.isStale(settings.primaryKey)) {
+                models.refresh(settings.primaryKey)
             }
         }
         val lifecycleOwner = LocalLifecycleOwner.current

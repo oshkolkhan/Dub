@@ -14,7 +14,7 @@
     <string name="audio_source">Kayıt Karışımı</string>
     <string name="audio_source_dub">Yalnızca dublaj sesi</string>
     <string name="audio_source_mix">Dublaj + hafif orijinal ses</string>
-    <string name="bubble">Yüzen altın madalyon</string>
+    <string name="bubble">Yüzen düğme</string>
     <string name="bubble_guide_body">"The floating button requires Android’s “Display over other apps” permission.
 
 If you installed this APK outside Google Play and Android 13–15 shows “Disabled” or “App was denied access”:
@@ -24,7 +24,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="bubble_guide_open_app_info">App Info (⋮ Menu)</string>
     <string name="bubble_guide_open_overlay">Permission Settings</string>
     <string name="bubble_guide_skip">Not now</string>
-    <string name="bubble_guide_title">Enable floating gold button</string>
+    <string name="bubble_guide_title">Enable floating button</string>
     <string name="bubble_hint">Herhangi bir video uygulamasının üzerinden oturumu başlatıp durdurun.</string>
     <string name="bubble_perm_missing_hint">Permission needed — tap to view quick setup guide</string>
     <string name="call_notification_answer_action">Yanıtla</string>
@@ -191,4 +191,9 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_3_title">3. Altın madalyona dokunun</string>
     <string name="welcome_subtitle">Telefonunuzdaki her video veya ses uygulaması için gerçek zamanlı yapay zekâ dublajı.</string>
     <string name="welcome_title">Darkdub’a Hoş Geldiniz</string>
+    <string name="bubble_size">Düğme boyutu</string>
+    <string name="bubble_opacity">Düğme opaklığı</string>
+    <string name="add_key">Add another key</string>
+    <string name="remove_key">Remove this key</string>
+    <string name="keys_switch_hint">When one key runs out of quota, the next is used automatically. Quota is per Google project, so take each key from a different project.</string>
 </resources>

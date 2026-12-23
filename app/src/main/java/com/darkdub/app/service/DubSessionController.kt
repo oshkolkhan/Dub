@@ -352,7 +352,7 @@ class DubSessionController(
         muteProblemShown = false
         ticks = 0
         return when {
-            settings.apiKey.isBlank() -> {
+            settings.apiKeys.isEmpty() -> {
                 fail("err.noKey", null)
                 false
             }
@@ -487,7 +487,7 @@ class DubSessionController(
         activeModel = resolvedModel
         modelOpen = true
         val liveClient = GeminiLiveClient(
-            apiKey = settings.apiKey,
+            apiKeys = settings.apiKeys,
             model = resolvedModel,
             targetLanguageCode = settings.targetLang,
             targetLanguageName = Languages.english(settings.targetLang),

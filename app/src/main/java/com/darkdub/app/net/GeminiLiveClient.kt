@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.max
 
 class GeminiLiveClient(
-    private val apiKey: String,
+    private val apiKeys: List<String>,
     model: String,
     private val targetLanguageCode: String,
     private val targetLanguageName: String,
@@ -62,6 +62,9 @@ class GeminiLiveClient(
     private var generation: Int = 0
     private var failures: Int = 0
     private var quotaHits: Int = 0
+    private var keyIndex: Int = apiKeys.indexOf(lastGoodKey).coerceAtLeast(0)
+    private var rotations: Int = 0
+    private val apiKey: String get() = apiKeys.getOrElse(keyIndex) { "" }
     private var resumptionHandle: String? = null
     private var useHeaderAuth: Boolean = true
     private var triedQueryFallback: Boolean = false
@@ -220,7 +223,7 @@ class GeminiLiveClient(
                     listener.onError("err.socket", reason)
                     scheduleReconnect(ReconnectPolicy.backoff(failures))
                 } else {
-                    giveUp("err.setup", reason)
+                    if (!rotateKey()) giveUp("err.setup", reason)
                 }
             } else {
                 Log.w(
@@ -312,6 +315,8 @@ class GeminiLiveClient(
                             var mime = inline.optString("mimeType")
                             if (mime.isEmpty()) mime = inline.optString("mime_type")
                             val bytes = Base64.decode(data, 0)
+                            rotations = 0
+                            lastGoodKey = apiKey
                             listener.onAudio(bytes, rateOf(mime))
                         }
                     } catch (e: Exception) {
@@ -329,7 +334,7 @@ class GeminiLiveClient(
         } else {
             dropSocket()
             if (mode != LiveModelMode.TRANSLATE || triedBareTranslateSetup) {
-                giveUp("err.setup", message)
+                if (!rotateKey()) giveUp("err.setup", message)
             } else {
                 Log.w(
                     TAG,
@@ -552,12 +557,38 @@ class GeminiLiveClient(
         listener.onError(code, detail)
     }
 
+    private fun nextKey() {
+        keyIndex = (keyIndex + 1) % apiKeys.size.coerceAtLeast(1)
+        // A resumption handle and the auth fallback belong to the previous key.
+        resumptionHandle = null
+        everReady = false
+        useHeaderAuth = true
+        triedQueryFallback = false
+        triedBareTranslateSetup = false
+    }
+
+    /** Switches to an untried key right away. False once every key has failed. */
+    private fun rotateKey(): Boolean {
+        if (rotations >= apiKeys.size - 1) return false
+        rotations++
+        handler.removeCallbacks(reconnectTask)
+        handler.removeCallbacks(goAwayTask)
+        nextKey()
+        openSocket()
+        return true
+    }
+
     private fun onQuotaHit(message: String?, retryDelayMs: Long) {
+        if (rotateKey()) return
         quotaHits++
         listener.onQuota(message, retryDelayMs)
         listener.onError("err.quota", message)
         val delay = ReconnectPolicy.quotaDelay(quotaHits, retryDelayMs)
         if (delay != null) {
+            if (apiKeys.size > 1) {
+                rotations = 0
+                nextKey()
+            }
             scheduleReconnect(delay)
         } else {
             gaveUp = true
@@ -589,6 +620,8 @@ class GeminiLiveClient(
     }
 
     companion object {
+        @Volatile private var lastGoodKey: String = ""
+
         private const val TAG = "GeminiLiveClient"
         const val CLOSE_WAIT_MS = 1500L
         const val DEFAULT_OUTPUT_RATE = 24000

@@ -20,7 +20,7 @@
     <string name="audio_source">ترکیب صدای ضبط‌شده</string>
     <string name="audio_source_dub">فقط صدای دوبله</string>
     <string name="audio_source_mix">دوبله + صدای ملایم ویدئو</string>
-    <string name="bubble">دکمهٔ شناور طلایی</string>
+    <string name="bubble">دکمهٔ شناور</string>
     <string name="bubble_guide_body">"برای نمایش دکمهٔ شناور روی برنامه‌های دیگر، مجوز «نمایش روی برنامه‌های دیگر» لازم است.
 
 اگر برنامه را با فایل APK نصب کرده‌اید و در اندروید ۱۳ تا ۱۵ با پیام Disabled یا مسدود بودن دسترسی روبه‌رو شدید:
@@ -30,7 +30,7 @@
     <string name="bubble_guide_open_app_info">اطلاعات برنامه (منوی ⋮)</string>
     <string name="bubble_guide_open_overlay">تنظیمات مجوز نمایش</string>
     <string name="bubble_guide_skip">فعلاً نه</string>
-    <string name="bubble_guide_title">فعال‌سازی دکمهٔ شناور طلایی</string>
+    <string name="bubble_guide_title">فعال‌سازی دکمهٔ شناور</string>
     <string name="bubble_hint">کنترل شروع و توقف دوبله از روی هر برنامهٔ پخش ویدئو.</string>
     <string name="bubble_perm_missing_hint">مجوز هنوز فعال نشده — برای دیدن راهنما لمس کنید</string>
     <string name="call_notification_answer_action">پاسخ دادن</string>
@@ -194,7 +194,7 @@
     <string name="welcome_optional_key">کلید دسترسی (اختیاری — بعداً هم می‌توانید وارد کنید)</string>
     <string name="welcome_step_1_body">کلید رایگان را از Google AI Studio بگیرید؛ کلید به‌صورت رمزنگاری‌شده روی گوشی شما می‌ماند.</string>
     <string name="welcome_step_1_title">۱. کلید دسترسی را وارد کنید</string>
-    <string name="welcome_step_2_body">پشتیبانی از بیش از ۸۰ زبان دنیا همراه با دکمهٔ شناور طلایی.</string>
+    <string name="welcome_step_2_body">پشتیبانی از بیش از ۸۰ زبان دنیا همراه با دکمهٔ شناور.</string>
     <string name="welcome_step_2_title">۲. زبان مقصد را برگزینید</string>
     <string name="welcome_step_3_body">با اعلام آماده شدن، ویدئو را پخش کنید تا دوبلهٔ زنده بشنوید و فایل صوتی ذخیره شود.</string>
     <string name="welcome_step_3_title">۳. مدال طلایی را لمس کنید</string>
@@ -202,4 +202,9 @@
     <string name="welcome_title">به Darkdub خوش آمدید</string>
     <string name="api_offline_warn">در حال حاضر اینترنت وصل نیست و کلید بررسی نشد. می‌توانید ادامه دهید؛ هنگام شروع دوبله دوباره بررسی می‌شود.</string>
     <string name="err_capture">شروع ضبط صدای صفحه ممکن نشد. مجوز ضبط را دوباره بدهید و تلاش کنید.</string>
+    <string name="bubble_size">اندازهٔ دکمه</string>
+    <string name="bubble_opacity">شفافیت دکمه</string>
+    <string name="add_key">افزودن کلید دیگر</string>
+    <string name="remove_key">حذف این کلید</string>
+    <string name="keys_switch_hint">با تمام شدن سهمیه یک کلید، خودکار به کلید بعدی می‌رود. سهمیه برای هر پروژه گوگل است، پس هر کلید را از یک پروژه جدا بگیرید.</string>
 </resources>

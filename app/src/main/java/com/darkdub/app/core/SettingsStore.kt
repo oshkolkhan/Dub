@@ -68,7 +68,8 @@ class SettingsStore private constructor(context: Context) {
             bubbleCollapse = true,
             bubbleSnap = true,
             bubbleSmart = true,
-            bubbleScale = 1f,
+            bubbleScale = prefs.getFloat("bubbleScale", defaults.bubbleScale),
+            bubbleOpacity = prefs.getFloat("bubbleOpacity", defaults.bubbleOpacity),
             tokenMonitor = false,
             dailyTokenLimit = 0
         )
@@ -123,6 +124,8 @@ class SettingsStore private constructor(context: Context) {
             .remove("workerUrl")
             .putFloat("originalLevel", next.originalLevel)
             .putBoolean("showBubble", next.showBubble)
+            .putFloat("bubbleScale", next.bubbleScale)
+            .putFloat("bubbleOpacity", next.bubbleOpacity)
             .putBoolean("tokenMonitor", false)
             .putInt("dailyTokenLimit", 0)
             .apply()

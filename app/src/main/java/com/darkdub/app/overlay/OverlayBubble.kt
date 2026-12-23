@@ -202,7 +202,7 @@ class OverlayBubble(
     private fun wake() {
         ui.removeCallbacks(idleAction)
         val currentView = view ?: return
-        currentView.alpha = 1f
+        currentView.alpha = settings.bubbleOpacity
         if (currentView.collapsed) {
             expand()
         }
@@ -212,7 +212,7 @@ class OverlayBubble(
         val currentView = view ?: return
         if (lastMode == BubbleView.Mode.IDLE) {
             if (settings.bubbleFade) {
-                currentView.alpha = 0.45f
+                currentView.alpha = (settings.bubbleOpacity * 0.6f).coerceAtLeast(0.15f)
             }
             if (settings.bubbleCollapse) {
                 collapse()
@@ -350,9 +350,7 @@ class OverlayBubble(
             currentView.setShowTimer(newSettings.bubbleTimer)
             currentView.setScaleFactor(newSettings.bubbleScale)
             currentView.setLocale(Loc.locale(newSettings.uiLang))
-            if (!newSettings.bubbleFade) {
-                currentView.alpha = 1f
-            }
+            currentView.alpha = newSettings.bubbleOpacity
             if (!newSettings.bubbleCollapse && currentView.collapsed) {
                 expand()
             }

@@ -14,7 +14,7 @@
     <string name="audio_source">録音ミックス</string>
     <string name="audio_source_dub">吹き替え音声のみ</string>
     <string name="audio_source_mix">吹き替え＋控えめな原音</string>
-    <string name="bubble">フローティングゴールドボタン</string>
+    <string name="bubble">フローティングボタン</string>
     <string name="bubble_guide_body">"The floating button requires Android’s “Display over other apps” permission.
 
 If you installed this APK outside Google Play and Android 13–15 shows “Disabled” or “App was denied access”:
@@ -24,7 +24,7 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="bubble_guide_open_app_info">App Info (⋮ Menu)</string>
     <string name="bubble_guide_open_overlay">Permission Settings</string>
     <string name="bubble_guide_skip">Not now</string>
-    <string name="bubble_guide_title">Enable floating gold button</string>
+    <string name="bubble_guide_title">Enable floating button</string>
     <string name="bubble_hint">動画アプリの上からいつでも吹き替えを開始・停止できます。</string>
     <string name="bubble_perm_missing_hint">Permission needed — tap to view quick setup guide</string>
     <string name="call_notification_answer_action">応答</string>
@@ -191,4 +191,9 @@ If you installed this APK outside Google Play and Android 13–15 shows “Disab
     <string name="welcome_step_3_title">3. ゴールドメダルをタップ</string>
     <string name="welcome_subtitle">端末上のあらゆる動画・音声アプリに対応したリアルタイム AI 吹き替え。</string>
     <string name="welcome_title">Darkdub へようこそ</string>
+    <string name="bubble_size">ボタンのサイズ</string>
+    <string name="bubble_opacity">ボタンの不透明度</string>
+    <string name="add_key">Add another key</string>
+    <string name="remove_key">Remove this key</string>
+    <string name="keys_switch_hint">When one key runs out of quota, the next is used automatically. Quota is per Google project, so take each key from a different project.</string>
 </resources>

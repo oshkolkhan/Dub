@@ -1,5 +1,6 @@
 package com.darkdub.app.ui
 
+import kotlin.math.roundToInt
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.compose.foundation.Image
@@ -323,7 +324,7 @@ fun ApiVerifyRow(settings: Settings, apiKeyOverride: String? = null) {
     val scope = rememberCoroutineScope()
     var verifying by remember { mutableStateOf(false) }
     var resultKind by remember { mutableStateOf<ApiCheck.Kind?>(null) }
-    val key = apiKeyOverride ?: settings.apiKey
+    val key = apiKeyOverride ?: settings.primaryKey
     Column {
         if (key.isBlank()) {
             Text(tr(R.string.err_no_key), color = DP.DangerSoft, style = MaterialTheme.typography.bodyMedium)
@@ -464,7 +465,7 @@ fun ModelPanelDialog(
                 checking = true
                 scope.launch {
                     val result = withContext(Dispatchers.IO) {
-                        ModelDiscovery.fetch(settings.apiKey)
+                        ModelDiscovery.fetch(settings.primaryKey)
                     }
                     if (result.kind == ModelDiscovery.Kind.OK) {
                         discovered = result.models.map { it.id }
@@ -662,16 +663,6 @@ private fun DubTab(
                     ) { value -> updateSettings { it.copy(audioSource = value) } }
                 }
                 Spacer(Modifier.height(6.dp))
-                SwitchRow(
-                    label = tr(R.string.files_subtitle),
-                    checked = settings.saveSubtitle
-                ) { checked -> updateSettings { it.copy(saveSubtitle = checked) } }
-                if (settings.saveSubtitle) {
-                    SegmentedOptions(
-                        options = listOf("srt" to "SRT", "vtt" to "VTT"),
-                        selectedValue = settings.subtitleFormat
-                    ) { value -> updateSettings { it.copy(subtitleFormat = value) } }
-                }
             }
         }
         item {
@@ -697,11 +688,17 @@ private fun DubTab(
                 }
                 if (settings.showBubble) {
                     SliderRow(
-                        label = tr(R.string.bubble),
+                        label = tr(R.string.bubble_size),
                         value = settings.bubbleScale,
-                        valueText = "${(settings.bubbleScale * 100).toInt()}%",
-                        range = 0.6f..1.6f
+                        valueText = "${(settings.bubbleScale * 100).roundToInt()}%",
+                        range = 0.7f..1.6f
                     ) { v -> updateSettings { it.copy(bubbleScale = v) } }
+                    SliderRow(
+                        label = tr(R.string.bubble_opacity),
+                        value = settings.bubbleOpacity,
+                        valueText = "${(settings.bubbleOpacity * 100).roundToInt()}%",
+                        range = 0.2f..1f
+                    ) { v -> updateSettings { it.copy(bubbleOpacity = v) } }
                 }
                 if (!micGranted) {
                     Spacer(Modifier.height(8.dp))
@@ -877,16 +874,6 @@ private fun VoiceDubTab(
                         ),
                         selectedValue = if (settings.audioSource == "mix") "mix" else "dub"
                     ) { value -> updateSettings { it.copy(audioSource = value) } }
-                }
-                SwitchRow(
-                    label = tr(R.string.mic_dub_subtitle),
-                    checked = settings.saveSubtitle
-                ) { checked -> updateSettings { it.copy(saveSubtitle = checked) } }
-                if (settings.saveSubtitle) {
-                    SegmentedOptions(
-                        options = listOf("srt" to "SRT", "vtt" to "VTT"),
-                        selectedValue = settings.subtitleFormat
-                    ) { value -> updateSettings { it.copy(subtitleFormat = value) } }
                 }
                 SwitchRow(
                     label = tr(R.string.ready_cue_toggle),
